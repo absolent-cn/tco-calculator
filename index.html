@@ -27,11 +27,11 @@ input[type=number]{
   transition:border-color 150ms ease-out;
   will-change:transform;
 }
-input[type=number].is-error{
+input[type=number].is-error, select.is-error, .input-wrap.is-error{
   border-color:var(--danger)!important;
   transition:border-color var(--revert-dur) ease-out;
 }
-input[type=number].is-shaking{
+input[type=number].is-shaking, select.is-shaking{
   animation:t-input-shake calc(var(--shake-dur-a)*2 + var(--shake-dur-b)*2) linear;
 }
 @keyframes t-input-shake{
@@ -51,6 +51,11 @@ button{cursor:pointer;border:none;border-radius:var(--radius);padding:8px 20px;f
 input[type=text],input[type=number],select{border:1px solid var(--border);border-radius:4px;padding:6px 10px;width:100%;background:var(--card)}
 input:focus,select:focus{outline:none;border-color:var(--absolent);box-shadow:0 0 0 2px var(--absolent-light)}
 input[disabled]{background:#F4F5F7;color:var(--text-sub)}
+
+/* Hide number input spinners */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:none}
 
 /* Header */
 .header{background:var(--brand-black);border-bottom:3px solid var(--absolent);padding:0 32px;height:64px;display:flex;align-items:center;position:sticky;top:0;z-index:100}
@@ -76,8 +81,8 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
 .progress-connector{flex:1;height:2px;background:rgba(255,255,255,.15);margin:0 4px;min-width:12px;max-width:40px}
 .progress-connector.done{background:var(--absolent)}
 
-/* Main */
-.main{max-width:1100px;margin:24px auto;padding:0 24px}
+/* Main — 卡片式外框，参考伪计算器风格 */
+.main{max-width:1200px;margin:24px auto;padding:28px 22px;background:#fff;border-radius:20px;box-shadow:0 20px 40px -10px rgba(0,20,40,.12)}
 .step-container{display:none}
 .step-container.show{display:block}
 .step-title{font-size:22px;font-weight:700;margin-bottom:4px}
@@ -88,7 +93,7 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
 .card-title{font-size:15px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 
 /* Form */
-.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .form-item{display:flex;flex-direction:column;gap:4px}
 .form-item label{font-size:12px;color:var(--text-sub);font-weight:500}
 .form-item-primary label{font-size:14px;font-weight:600;color:var(--text)}
@@ -99,6 +104,12 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
 .form-item .unit{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--text-sub);font-size:12px;pointer-events:none}
 .input-wrap{position:relative}
 .input-wrap input{padding-right:80px}
+
+/* Uniform input heights everywhere */
+.form-item input[type=number],
+.form-item input[type=text],
+.form-item select{height:40px;box-sizing:border-box}
+.opex-table input[type=number]{height:32px}
 
 /* Step 2: Scenario cards */
 .scenario-card{border:2px solid var(--border);border-radius:var(--radius);margin-bottom:12px;transition:all .2s;overflow:hidden}
@@ -122,6 +133,26 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
 .model-selector label{font-size:12px;color:var(--text-sub);display:block;margin-bottom:4px}
 .capex-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 
+/* Model block (Step2 each model card) */
+.model-block{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;background:#FAFBFC;overflow:hidden}
+.model-block-header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#F0F1F3;border-bottom:1px solid var(--border);gap:12px}
+.model-block-header .model-fields{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;flex:1}
+.model-block-body{padding:16px}
+.model-block .form-item{min-width:0}
+.model-block .form-item select,
+.model-block .form-item input{width:100%}
+
+/* Input width classes */
+.input-narrow{max-width:80px}
+.input-normal{max-width:140px}
+.input-wide{max-width:180px}
+.input-xwide{max-width:220px}
+
+/* Remove spinner from OPEX table inputs too */
+.opex-table input[type=number]::-webkit-inner-spin-button,
+.opex-table input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.opex-table input[type=number]{-moz-appearance:textfield;appearance:none}
+
 /* Step 3: Accordion */
 .accordion{margin-bottom:8px}
 .accordion-header{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none}
@@ -131,7 +162,7 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
 .accordion-summary{font-size:12px;color:var(--text-sub)}
 .accordion-arrow{transition:transform .2s}
 .accordion.open .accordion-arrow{transform:rotate(180deg)}
-.accordion-body{display:none;padding:16px 0 0;border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius);background:var(--card);padding:16px}
+.accordion-body{display:none;padding:16px 0 0;border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius);background:var(--card);padding:16px;overflow-x:auto}
 .accordion.open .accordion-body{display:block}
 
 /* Sub-accordion (filter levels within M3) */
@@ -143,45 +174,61 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
 .sub-acc-body.show{display:table-row}
 
 /* OPEX table */
-.opex-table{width:100%;border-collapse:collapse;font-size:13px}
-.opex-table th,.opex-table td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
-.opex-table th{background:#FAFBFC;font-weight:600;font-size:12px;color:var(--text-sub);white-space:nowrap}
-.opex-table td input{width:80px;padding:4px 6px}
-.opex-table .auto-calc{color:var(--text-sub);font-style:italic}
+.opex-table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+.opex-table th,.opex-table td{padding:6px 6px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+.opex-table th{background:#FAFBFC;font-weight:600;font-size:12px;color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opex-table th:first-child,.opex-table td:first-child{width:32%}
+.opex-table td .input-wrap{position:relative;display:block}
+.opex-table td .input-wrap input{width:100%;padding:4px 44px 4px 8px;text-align:right;height:32px;box-sizing:border-box}
+.opex-table td .input-wrap select{width:100%;padding:4px 8px;text-align:right;text-align-last:right;height:32px;box-sizing:border-box;border-radius:4px;background:var(--card)}
+.opex-table td .input-wrap .unit{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--text-sub);pointer-events:none;white-space:nowrap}
+.opex-table td select{height:32px;padding:4px 8px;width:100%;box-sizing:border-box}
+.opex-table td .stack-cell{display:flex;flex-direction:column;gap:6px}
+.opex-table td .cell-model{display:flex;align-items:center;gap:6px}
+.opex-table td .cell-model-label{font-size:10px;color:var(--absolent);font-weight:600;min-width:0;max-width:78px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto;line-height:1.2}
+.opex-table td .cell-model-auto{font-size:12px;color:var(--text-sub);font-style:italic;padding:6px 10px}
+.opex-table td .cell-model .input-wrap{flex:1 1 auto;min-width:0}
+.opex-table .auto-calc{color:var(--text-sub);font-style:italic;text-align:right;padding-right:12px}
 .opex-table .module-row td{border-top:2px solid var(--border);font-weight:600;background:#FAFBFC}
-.opex-group-row td{color:var(--text-sub);font-size:12px;padding:4px 12px}
+.opex-table .module-row td:not(:first-child){text-align:right;padding-right:12px}
+.opex-table-group-row td{color:var(--text-sub);font-size:12px;padding:4px 12px}
 
 /* Global config bar */
 .config-bar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin-top:16px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .config-item{display:flex;align-items:center;gap:8px}
 .config-item label{font-size:12px;color:var(--text-sub)}
-.config-item input[type=range]{width:120px}
+.config-item input[type=range]{width:120px;accent-color:var(--absolent);cursor:pointer}
 .config-item input[type=number]{width:60px;padding:4px}
 .config-item input[type=checkbox]{width:16px;height:16px}
 .config-divider{width:1px;height:24px;background:var(--border)}
 
 /* Step 4: Results */
-.result-summary{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
-.metric-card{flex:0 1 240px;min-width:180px;max-width:260px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center}
-.metric-card .label{font-size:12px;color:var(--text-sub);margin-bottom:4px}
-.metric-card .value{font-size:24px;font-weight:700}
-.metric-card .sub{font-size:11px;color:var(--text-sub);margin-top:2px}
-.metric-card.positive .value{color:var(--success)}
-.metric-card.negative .value{color:var(--danger)}
+.result-summary{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-bottom:20px}
+.metric-card{flex:0 1 220px;min-width:160px;max-width:240px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 16px;text-align:center;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.metric-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.metric-card .label{font-size:12px;color:var(--text-sub);margin-bottom:6px}
+.metric-card .value{font-size:26px;font-weight:700;line-height:1.2}
+.metric-card .sub{font-size:11px;color:var(--text-sub);margin-top:4px}
+.metric-card.positive .value{color:var(--absolent)}
+.metric-card.negative .value{color:var(--text)}
+.metric-card.highlight{flex:0 1 220px;background:var(--absolent);border:none;padding:18px 16px;box-shadow:0 4px 12px rgba(220,38,38,.2)}
+.metric-card.highlight .label{color:rgba(255,255,255,.85);font-size:13px;font-weight:600}
+.metric-card.highlight .value{color:#fff;font-size:26px;font-weight:700}
+.metric-card.highlight .sub{color:rgba(255,255,255,.7);font-size:11px}
 .metric-group-title{font-size:14px;font-weight:600;margin-bottom:10px;color:var(--text-sub)}
 .chart-container{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px}
 .chart-title{font-size:15px;font-weight:600;margin-bottom:12px}
 .chart-canvas-wrap{position:relative;height:350px}
 
 /* Result tables */
-.result-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums}
-.result-table th,.result-table td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+.result-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;font-variant-numeric:tabular-nums;table-layout:fixed}
+.result-table th,.result-table td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--border);word-break:break-word}
 .result-table th{text-align:right}
 .result-table th.t-left,.result-table td.t-left{text-align:left}
-.result-table th{background:#FAFBFC;font-weight:600;font-size:12px;color:var(--text-sub)}
+.result-table th{background:#FAFBFC;font-weight:600;font-size:11px;color:var(--text-sub)}
 .result-table .total-row td{font-weight:700;background:#FAFBFC;border-top:2px solid var(--absolent)}
-.result-table .savings{color:var(--success);font-weight:600}
-.result-table .extra{color:var(--danger);font-weight:600}
+.result-table .savings{color:var(--absolent);font-weight:600}
+.result-table .extra{color:var(--text);font-weight:600}
 .result-table .subtotal-cell{text-align:right;font-size:12px}
 .result-table .subtotal-cell div{margin:2px 0;text-align:right}
 
@@ -195,8 +242,9 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
 .btn-save-action:hover{background:#EBECF0;color:var(--text)}
 
 /* Export button (visible) */
-.btn-export{background:#F4F5F7;color:var(--text);border:1px solid var(--border);font-size:13px;padding:8px 18px;border-radius:var(--radius);cursor:pointer;font-weight:500}
-.btn-export:hover{background:#EBECF0;border-color:var(--absolent)}
+.btn-export{background:#F4F5F7;color:var(--text);border:1px solid var(--border);font-size:13px;padding:8px 18px;border-radius:var(--radius);cursor:pointer;font-weight:500;transition:all .2s}
+.btn-export:hover{background:#EBECF0;border-color:var(--absolent);color:var(--absolent)}
+.btn-export:active{transform:scale(.97)}
 
 /* Footer navigation */
 .footer-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;margin-top:8px}
@@ -220,6 +268,17 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
 .side-panel.show{transform:translateX(0)}
 .side-panel-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--card);z-index:1}
 .side-panel-body{padding:16px 20px}
+.sp-search{width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:13px;margin-bottom:12px;box-sizing:border-box}
+.sp-section-title{font-weight:600;font-size:13px;margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.sp-tab-bar{display:flex;gap:0;margin-bottom:12px;border-bottom:2px solid var(--border)}
+.sp-tab{padding:8px 16px;font-size:13px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;color:var(--text-sub);white-space:nowrap}
+.sp-tab.active{color:var(--absolent);border-bottom-color:var(--absolent);font-weight:600}
+.sp-tab-content{display:none}
+.sp-tab-content.active{display:block}
+.sp-model-card{border:1px solid var(--border);border-radius:6px;margin-bottom:8px;overflow:hidden}
+.sp-model-header{padding:8px 12px;background:#FAFBFC;font-size:12px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.sp-model-body{padding:8px 12px;display:none}
+.sp-model-body.show{display:block}
 
 /* Toast */
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#172B4D;color:#fff;padding:10px 24px;border-radius:var(--radius);font-size:13px;z-index:999;transition:transform .3s}
@@ -227,18 +286,18 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
 
 /* Responsive */
 @media(max-width:768px){
+  .main{margin:12px auto;padding:16px 12px;border-radius:14px}
   .form-grid{grid-template-columns:repeat(2,1fr)}
   .capex-fields{grid-template-columns:repeat(2,1fr)}
   .result-summary{gap:10px}
   .metric-card{flex:0 1 30%;min-width:140px;padding:12px 8px}
-  .metric-card .value{font-size:18px}
+  .metric-card .value{font-size:20px}
   .metric-card .label{font-size:11px}
   .report-form{grid-template-columns:1fr}
   .step-title{font-size:18px}
   .chart-canvas-wrap{height:280px}
   .config-bar{gap:12px}
   .side-panel{width:100%;max-width:100vw}
-  /* Mobile header: 2 rows - row1 logo+title, row2 step */
   .header{height:auto;padding:8px 16px}
   .header-inner{flex-direction:column;gap:6px;align-items:stretch}
   .header-logo{justify-content:center}
@@ -249,15 +308,17 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
   .progress-connector{display:none}
   .progress-step.active{padding:4px 14px;font-size:13px}
   .progress-step.active .label{display:inline;font-size:13px}
-  /* Mobile: report buttons - show WeChat only */
   .action-pc-only{display:none !important}
   .action-mobile-only{display:flex;align-items:center;gap:6px}
-  /* Mobile: horizontal scroll for chart and table */
   .scroll-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .scroll-wrap .chart-container{min-width:580px}
   .scroll-wrap .card{min-width:580px}
+  .model-block-header{flex-wrap:wrap}
+  .model-block-header .model-fields{gap:8px}
+  .model-block-header .form-item{flex:0 0 100% !important}
 }
 @media(max-width:480px){
+  .main{padding:12px 8px;border-radius:10px}
   .form-grid{grid-template-columns:1fr}
   .capex-fields{grid-template-columns:1fr}
   .result-summary{flex-direction:column;align-items:stretch;gap:10px}
@@ -265,7 +326,6 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
   .metric-card .value{font-size:20px}
   .metric-card .label{font-size:11px}
   .chart-canvas-wrap{height:220px}
-  .main{padding:0 10px;margin:12px auto}
   .config-bar{flex-direction:column;align-items:flex-start;gap:8px}
   .config-divider{width:100%;height:1px}
   .footer-nav{flex-direction:row}
@@ -304,52 +364,45 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
   <div class="card">
     <div class="form-grid">
       <div class="form-item form-item-primary">
-        <label>过滤器台数 <span style="color:var(--absolent)">*</span></label>
-        <div class="input-wrap">
-          <input type="number" id="filterCount" value="5" min="1">
-          <span class="unit">台</span>
-        </div>
-      </div>
-      <div class="form-item form-item-primary">
         <label>车间人数 <span style="color:var(--absolent)">*</span></label>
         <div class="input-wrap">
-          <input type="number" id="staffCount" value="20">
+          <input type="number" id="staffCount" value="" placeholder="-" min="0">
           <span class="unit">人</span>
-        </div>
-      </div>
-      <div class="form-item form-item-primary">
-        <label>单台切削液消耗量 <span style="color:var(--absolent)">*</span></label>
-        <div class="input-wrap">
-          <input type="number" id="oilConsumption" value="1.5" step="0.1">
-          <span class="unit">吨/台/年</span>
         </div>
       </div>
       <div class="form-item form-item-primary">
         <label>切削液单价 <span style="color:var(--absolent)">*</span></label>
         <div class="input-wrap">
-          <input type="number" id="oilPrice" value="8000">
+          <input type="number" id="oilPrice" value="50000" min="0">
           <span class="unit">元/吨</span>
         </div>
       </div>
       <div class="form-item form-item-primary">
-        <label>产能价值 <span style="color:var(--absolent)">*</span></label>
+        <label>机床每小时产值 <span style="color:var(--absolent)">*</span></label>
         <div class="input-wrap">
-          <input type="number" id="productionValue" value="2000">
+          <input type="number" id="productionValue" value="" placeholder="-" min="0">
           <span class="unit">元/h</span>
         </div>
       </div>
       <div class="form-item">
         <label>年运行时间</label>
         <div class="input-wrap">
-          <input type="number" id="annualHours" value="8760">
+          <input type="number" id="annualHours" value="7500" min="0">
           <span class="unit">h/年</span>
         </div>
       </div>
       <div class="form-item">
         <label>工业电价</label>
         <div class="input-wrap">
-          <input type="number" id="elecPrice" value="0.8" step="0.01">
+          <input type="number" id="elecPrice" value="0.68" step="0.01" min="0">
           <span class="unit">元/kWh</span>
+        </div>
+      </div>
+      <div class="form-item">
+        <label>稀释液原液浓度</label>
+        <div class="input-wrap">
+          <input type="number" id="dilutionRatio" value="5" step="0.1" min="0">
+          <span class="unit">%</span>
         </div>
       </div>
     </div>
@@ -358,88 +411,35 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
 
 <!-- ============ STEP 2: 设备投入 CAPEX ============ -->
 <div class="step-container" id="step2">
-  <div class="step-desc">选择需要对比的方案，Absolent 始终参与对比</div>
+  <div class="step-desc">配置各方案的设备型号与台数，Absolent 始终参与对比</div>
 
-  <!-- Absolent (always checked) -->
+  <!-- Absolent 解决方案 -->
   <div class="scenario-card checked absolent" id="scenarioAbsolent">
     <div class="scenario-header" onclick="toggleScenario('absolent')">
       <div class="scenario-checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
-      <div class="scenario-name">Absolent 产品</div>
+      <div class="scenario-name">Absolent 解决方案</div>
       <div class="scenario-tag required">必选</div>
     </div>
     <div class="scenario-body">
-      <div class="model-selector">
-        <label>Absolent 产品型号</label>
-        <select id="modelSelect" onchange="selectModel()">
-          <option value="">— 不选择型号，使用通用默认值 —</option>
-          <option value="AW5_12">AW5-12</option>
-          <option value="AW5_13">AW5-13</option>
-          <option value="Aerity_10_10">A'erity Compact 10-10</option>
-          <option value="Aerity_10_20">A'erity Compact 10-20</option>
-          <option value="Aerity_5_30">A'erity Compact 5-30</option>
-        </select>
-      </div>
-      <div class="capex-fields">
-        <div class="form-item">
-          <label>设备采购价</label>
-          <div class="input-wrap">
-            <input type="number" id="absolent_price" placeholder="待补充" min="0" oninput="state.params.absolent.purchasePrice = parseFloat(this.value)||null">
-            <span class="unit">元/台</span>
-          </div>
-        </div>
-        <div class="form-item">
-          <label>安装调试费</label>
-          <div class="input-wrap">
-            <input type="number" id="absolent_install" value="50" placeholder="待补充" min="0" oninput="state.params.absolent.installationFee = parseFloat(this.value)||null">
-            <span class="unit">元/台</span>
-          </div>
-        </div>
-        <div class="form-item">
-          <label>设备噪音等级</label>
-          <div class="input-wrap">
-            <input type="number" id="absolent_noiseDb" value="67">
-            <span class="unit">dB(A)</span>
-          </div>
-        </div>
-      </div>
+      <div id="absolentModels"></div>
+      <button class="btn-export" onclick="addModel('absolent')" style="margin-top:8px">+ 添加型号</button>
     </div>
   </div>
 
-  <!-- Competitor -->
+  <!-- 其他品牌解决方案 -->
   <div class="scenario-card" id="scenarioCompetitor">
     <div class="scenario-header" onclick="toggleScenario('competitor')">
       <div class="scenario-checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="display:none"><path d="M5 12l5 5L20 7"/></svg></div>
-      <div class="scenario-name">其他产品</div>
+      <div class="scenario-name">其他品牌过滤方案</div>
       <div class="scenario-tag">选填对比</div>
     </div>
     <div class="scenario-body">
-      <div class="capex-fields">
-        <div class="form-item">
-          <label>设备采购价</label>
-          <div class="input-wrap">
-            <input type="number" id="competitor_price" value="5000">
-            <span class="unit">元/台</span>
-          </div>
-        </div>
-        <div class="form-item">
-          <label>安装调试费</label>
-          <div class="input-wrap">
-            <input type="number" id="competitor_install" value="150">
-            <span class="unit">元/台</span>
-          </div>
-        </div>
-        <div class="form-item">
-          <label>设备噪音等级</label>
-          <div class="input-wrap">
-            <input type="number" id="competitor_noiseDb" value="65">
-            <span class="unit">dB(A)</span>
-          </div>
-        </div>
-      </div>
+      <div id="competitorModels"></div>
+      <button class="btn-export" onclick="addModel('competitor')" style="margin-top:8px">+ 添加型号</button>
     </div>
   </div>
 
-  <!-- Not Installed -->
+  <!-- 未安装 -->
   <div class="scenario-card" id="scenarioNotInstalled">
     <div class="scenario-header" onclick="toggleScenario('notInstalled')">
       <div class="scenario-checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="display:none"><path d="M5 12l5 5L20 7"/></svg></div>
@@ -474,7 +474,7 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
     <div class="config-divider"></div>
     <div class="config-item">
       <input type="checkbox" id="useDiscount" onchange="toggleDiscount()">
-      <label for="useDiscount">启用折现</label>
+      <label for="useDiscount" title="启用折现后，未来各年的运营支出会按折现率折算到当前时点，累计 TCO 采用折现现金流计算。折现率默认 5%。未启用时按静态加总计算。">启用折现</label>
       <input type="number" id="discountRate" value="5" step="0.5" style="display:none;width:60px">
       <span id="discountLabel" style="display:none;font-size:12px;color:var(--text-sub)">%</span>
     </div>
@@ -486,6 +486,7 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
 <div class="step-container" id="step4">
   <div class="step-desc" id="step4Desc"></div>
   <div id="priceWarning" style="display:none;background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:10px 16px;margin-bottom:16px;font-size:13px;color:#856404"></div>
+  <div id="dataWarning" style="display:none;background:#e7f5ff;border:1px solid #74c0fc;border-radius:8px;padding:10px 16px;margin-bottom:16px;font-size:13px;color:#1c7ed6"></div>
 
   <div id="metricCardsContainer"></div>
 
@@ -496,21 +497,20 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
     </div>
   </div>
 
-  <div class="scroll-wrap">
   <div class="chart-container">
     <div class="chart-title">年度成本对比（按类型）</div>
-    <div class="chart-canvas-wrap" style="height:360px">
+    <div class="chart-canvas-wrap" style="height:300px">
       <canvas id="waterfallChart"></canvas>
     </div>
-    <div style="font-size:12px;color:var(--text-sub);margin-top:8px">注：x轴下方为成本支出，x轴上方为回收收益。</div>
-  </div>
+    <div style="font-size:11px;color:var(--text-sub);margin-top:6px">注：x轴下方为成本支出，x轴上方为回收收益。</div>
   </div>
 
-  <div class="scroll-wrap">
-  <div class="card" id="breakdownCard">
-    <div class="card-title">成本明细表</div>
-    <div id="breakdownTable"></div>
-  </div>
+  <div class="card" id="breakdownCard" style="padding:0;overflow:hidden">
+    <div class="accordion-header" onclick="toggleBreakdown()" style="border:none;border-radius:0">
+      <div class="accordion-title">成本明细表</div>
+      <span class="accordion-arrow" id="breakdownArrow">▼</span>
+    </div>
+    <div id="breakdownContent" style="display:none;padding:16px"></div>
   </div>
 
   <div style="text-align:center;margin:16px 0">
@@ -535,6 +535,8 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
   <div class="card">
     <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
       <button class="btn-export" onclick="exportScheme()">导出方案（JSON）</button>
+      <button class="btn-export" onclick="importScheme()">导入方案（JSON）</button>
+      <input type="file" id="importFileInput" accept=".json" style="display:none">
       <button class="btn-primary" onclick="generatePDF()">生成 PDF 报告</button>
     </div>
     <p style="margin-top:12px;font-size:12px;color:var(--text-sub)">导出方案含全部输入参数和计算结果，可用于后续加载或分享给同事。PDF 报告为品牌化文档，可直接发送给客户。</p>
@@ -566,7 +568,7 @@ input[disabled]{background:#F4F5F7;color:var(--text-sub)}
 <!-- Footer Navigation -->
 <div class="footer-nav">
   <button type="button" class="btn-secondary" id="prevBtn" onclick="navigate(-1)" style="visibility:hidden">上一步</button>
-  <button type="button" class="btn-calculate" id="calcBtn" onclick="calculate()" style="display:none">计算</button>
+  <button type="button" class="btn-calculate" id="calcBtn" style="display:none">计算</button>
   <button type="button" class="btn-primary" id="nextBtn" onclick="navigate(1)">下一步</button>
 </div>
 
@@ -600,127 +602,206 @@ const PRODUCTS = {
     name:'AW5-12',
     purchasePrice:null, installationFee:50,
     motorPower:0.5, motorEfficiency:0.95, noiseDb:55,
-    f1_count:1,f1_price:0,f1_life:0,f1_time:0.2,
+    f1_count:0,f1_price:0,f1_life:0,f1_time:0.2,
     f2_count:0,f2_price:0,f2_life:0,f2_time:0.3,
-    f3_count:1,f3_price:0,f3_life:0,f3_time:0.5,
-    airflow:500, ventMode:'internal', acHours:8760,
-    oilRecoveryRate:0.9
+    f3_count:0,f3_price:0,f3_life:0,f3_time:0.5,
+    f4_count:0,f4_price:0,f4_life:0,f4_time:0.5,
+    f5_count:0,f5_price:0,f5_life:0,f5_time:0.5,
+    airflow:500, ventMode:'internal',
+    oilRecoveryRate:0.9, outletConcentration:50
   },
   AW5_13: {
     name:'AW5-13',
     purchasePrice:null, installationFee:50,
     motorPower:0.5, motorEfficiency:0.95, noiseDb:55,
-    f1_count:1,f1_price:0,f1_life:0,f1_time:0.2,
+    f1_count:0,f1_price:0,f1_life:0,f1_time:0.2,
     f2_count:0,f2_price:0,f2_life:0,f2_time:0.3,
-    f3_count:1,f3_price:0,f3_life:0,f3_time:0.5,
-    airflow:500, ventMode:'internal', acHours:8760,
-    oilRecoveryRate:0.9
+    f3_count:0,f3_price:0,f3_life:0,f3_time:0.5,
+    f4_count:0,f4_price:0,f4_life:0,f4_time:0.5,
+    f5_count:0,f5_price:0,f5_life:0,f5_time:0.5,
+    airflow:500, ventMode:'internal',
+    oilRecoveryRate:0.9, outletConcentration:50
   },
   Aerity_10_10: {
     name:"A'erity Compact 10-10",
     purchasePrice:null, installationFee:50,
     motorPower:0.75, motorEfficiency:0.95, noiseDb:68,
-    f1_count:1,f1_price:0,f1_life:0,f1_time:0.2,
+    f1_count:0,f1_price:0,f1_life:0,f1_time:0.2,
     f2_count:0,f2_price:0,f2_life:0,f2_time:0.3,
-    f3_count:1,f3_price:0,f3_life:0,f3_time:0.5,
-    airflow:1000, ventMode:'internal', acHours:8760,
-    oilRecoveryRate:0.9
+    f3_count:0,f3_price:0,f3_life:0,f3_time:0.5,
+    f4_count:0,f4_price:0,f4_life:0,f4_time:0.5,
+    f5_count:0,f5_price:0,f5_life:0,f5_time:0.5,
+    airflow:1000, ventMode:'internal',
+    oilRecoveryRate:0.9, outletConcentration:50
   },
   Aerity_10_20: {
     name:"A'erity Compact 10-20",
     purchasePrice:null, installationFee:50,
     motorPower:0.75, motorEfficiency:0.95, noiseDb:68,
-    f1_count:1,f1_price:0,f1_life:0,f1_time:0.2,
+    f1_count:0,f1_price:0,f1_life:0,f1_time:0.2,
     f2_count:0,f2_price:0,f2_life:0,f2_time:0.3,
-    f3_count:1,f3_price:0,f3_life:0,f3_time:0.5,
-    airflow:1000, ventMode:'internal', acHours:8760,
-    oilRecoveryRate:0.9
+    f3_count:0,f3_price:0,f3_life:0,f3_time:0.5,
+    f4_count:0,f4_price:0,f4_life:0,f4_time:0.5,
+    f5_count:0,f5_price:0,f5_life:0,f5_time:0.5,
+    airflow:1000, ventMode:'internal',
+    oilRecoveryRate:0.9, outletConcentration:50
   },
   Aerity_5_30: {
     name:"A'erity Compact 5-30",
     purchasePrice:null, installationFee:50,
     motorPower:0.75, motorEfficiency:0.95, noiseDb:68,
-    f1_count:1,f1_price:0,f1_life:0,f1_time:0.2,
+    f1_count:0,f1_price:0,f1_life:0,f1_time:0.2,
     f2_count:0,f2_price:0,f2_life:0,f2_time:0.3,
-    f3_count:1,f3_price:0,f3_life:0,f3_time:0.5,
-    airflow:500, ventMode:'internal', acHours:8760,
-    oilRecoveryRate:0.9
+    f3_count:0,f3_price:0,f3_life:0,f3_time:0.5,
+    f4_count:0,f4_price:0,f4_life:0,f4_time:0.5,
+    f5_count:0,f5_price:0,f5_life:0,f5_time:0.5,
+    airflow:500, ventMode:'internal',
+    oilRecoveryRate:0.9, outletConcentration:50, dilutionRatio:5
   }
 };
 
 const DEFAULTS = {
   global: {
-    C_labor:55, tempDiff:12.5, eer:3.5, kAir:0.336,
+    C_labor:55, tempDiff:12.5, eer:3.5, kAir:0.336, kLatent:0.8, humidityDiff:0,
+    acHours:3750,
     absenceFactor:1.5, dailyWage:440,
-    hazardWastePrice:100, fireLoss:3500000
+    fireLoss:1500000
   },
   absolent: {
-    purchasePrice:null, installationFee:50, noiseDb:55,
-    motorPower:0.5, motorEfficiency:0.95,
-    f1_count:1,f1_price:0,f1_life:0,f1_time:0.2,
+    purchasePrice:null, installationFee:0, noiseDb:0,
+    motorPower:0, motorEfficiency:0, ieLevel:'IE5',
+    f1_count:0,f1_price:0,f1_life:0,f1_time:0.2,
     f2_count:0,f2_price:0,f2_life:0,f2_time:0.3,
-    f3_count:1,f3_price:0,f3_life:0,f3_time:0.5,
-    airflow:500, ventMode:'internal', acHours:8760,
-    oilRecoveryRate:0.9,
-    complianceCost:500, sickDays:2, fireProbability:0.001,
-    faultCount:0.5, faultRepairTime:5, m4Scope:'unit'
+    f3_count:0,f3_price:0,f3_life:0,f3_time:0.5,
+    f4_count:0,f4_price:0,f4_life:0,f4_time:0.5,
+    f5_count:0,f5_price:0,f5_life:0,f5_time:0.5,
+    airflow:0, ventMode:'internal',
+    oilRecoveryRate:0.9, outletConcentration:0.2,
+    complianceCost:0, sickDays:2, fireProbability:0.001,
+    faultCount:0, faultRepairTime:0, m4Scope:'unit',
+    cleanFreq:0, cleanDuration:2.5, cleanWorkers:2, wasteFilterPrice:0, wasteWaterVolume:0, wasteWaterPrice:2500
   },
   competitor: {
-    purchasePrice:5000, installationFee:150, noiseDb:65,
-    motorPower:0.37, motorEfficiency:0.91,
-    f1_count:1,f1_price:300,f1_life:4,f1_time:0.2,
-    f2_count:0,f2_price:500,f2_life:6,f2_time:0.3,
-    f3_count:1,f3_price:700,f3_life:8,f3_time:0.5,
-    airflow:500, ventMode:'external', acHours:8760,
-    oilRecoveryRate:0.30,
-    complianceCost:15000, sickDays:7, fireProbability:0.001,
-    faultCount:1, faultRepairTime:5, m4Scope:'unit'
+    purchasePrice:null, installationFee:0, noiseDb:0,
+    motorPower:0, motorEfficiency:0, ieLevel:'IE3',
+    f1_count:0,f1_price:0,f1_life:0,f1_time:0.2,
+    f2_count:0,f2_price:0,f2_life:0,f2_time:0.3,
+    f3_count:0,f3_price:0,f3_life:0,f3_time:0.5,
+    f4_count:0,f4_price:0,f4_life:0,f4_time:0.5,
+    f5_count:0,f5_price:0,f5_life:0,f5_time:0.5,
+    airflow:0, ventMode:'external',
+    oilRecoveryRate:0, outletConcentration:0.2,
+    complianceCost:0, sickDays:2, fireProbability:0.001,
+    faultCount:0, faultRepairTime:0, m4Scope:'unit',
+    cleanFreq:0, cleanDuration:2.5, cleanWorkers:2, wasteFilterPrice:0, wasteWaterVolume:0, wasteWaterPrice:2500
   },
   notInstalled: {
     purchasePrice:0, installationFee:0, noiseDb:0,
-    motorPower:0, motorEfficiency:0,
+    motorPower:0, motorEfficiency:0, ieLevel:'',
     f1_count:0,f1_price:0,f1_life:0,f1_time:0,
     f2_count:0,f2_price:0,f2_life:0,f2_time:0,
     f3_count:0,f3_price:0,f3_life:0,f3_time:0,
-    airflow:8000, ventMode:'external', acHours:8760,
-    oilRecoveryRate:0,
-    complianceCost:50000, sickDays:12, fireProbability:0.015,
+    f4_count:0,f4_price:0,f4_life:0,f4_time:0,
+    f5_count:0,f5_price:0,f5_life:0,f5_time:0,
+    airflow:0, ventMode:'external',
+    oilRecoveryRate:0, outletConcentration:0,
+    complianceCost:5000, sickDays:5, fireProbability:0.015,
     faultCount:0, faultRepairTime:0, m4Scope:'workshop'
   }
 };
+
+// IE电机效率数据表 — 按额定功率(kW)匹配IE3/IE5效率
+// TODO: 用户后续提供实际数据表，替换此处占位值
+const IE_EFFICIENCY_TABLE = {
+  IE3: [
+    {power:0.37, eff:0.895}, {power:0.55, eff:0.906}, {power:0.75, eff:0.917},
+    {power:1.1,  eff:0.928}, {power:1.5,  eff:0.939}, {power:2.2,  eff:0.950},
+    {power:3.0,  eff:0.953}, {power:4.0,  eff:0.956}, {power:5.5,  eff:0.959},
+    {power:7.5,  eff:0.962}, {power:11,   eff:0.965}, {power:15,   eff:0.967},
+    {power:18.5, eff:0.968}, {power:22,   eff:0.969}, {power:30,   eff:0.970},
+    {power:37,   eff:0.971}, {power:45,   eff:0.972}, {power:55,   eff:0.973},
+    {power:75,   eff:0.974}, {power:90,   eff:0.975}, {power:110,  eff:0.976},
+    {power:132,  eff:0.977}, {power:160,  eff:0.978}, {power:200,  eff:0.979}
+  ],
+  IE5: [
+    {power:0.37, eff:0.920}, {power:0.55, eff:0.930}, {power:0.75, eff:0.940},
+    {power:1.1,  eff:0.950}, {power:1.5,  eff:0.958}, {power:2.2,  eff:0.965},
+    {power:3.0,  eff:0.968}, {power:4.0,  eff:0.971}, {power:5.5,  eff:0.974},
+    {power:7.5,  eff:0.977}, {power:11,   eff:0.980}, {power:15,   eff:0.982},
+    {power:18.5, eff:0.983}, {power:22,   eff:0.984}, {power:30,   eff:0.985},
+    {power:37,   eff:0.986}, {power:45,   eff:0.987}, {power:55,   eff:0.988},
+    {power:75,   eff:0.989}, {power:90,   eff:0.990}, {power:110,  eff:0.991},
+    {power:132,  eff:0.991}, {power:160,  eff:0.992}, {power:200,  eff:0.992}
+  ]
+};
+
+// 根据额定功率匹配IE效率（取最接近的功率档位）
+function lookupIEEfficiency(ieLevel, ratedPower) {
+  var table = IE_EFFICIENCY_TABLE[ieLevel];
+  if (!table || !ratedPower) return null;
+  var best = table[0], minDiff = Math.abs(ratedPower - best.power);
+  for (var i = 1; i < table.length; i++) {
+    var diff = Math.abs(ratedPower - table[i].power);
+    if (diff < minDiff) { minDiff = diff; best = table[i]; }
+  }
+  return best.eff;
+}
+
+// 负载系数：设备不会一直在额定功率运行
+const MOTOR_LOAD_FACTOR = 0.8;
 
 const OPEX_MODULES = [
   {group:'能源消耗', modules:[
     {id:'m2', name:'电机能耗', unit:'元/年', scope:'unit', fields:[
       {key:'motorPower', label:'电机额定功率', unit:'kW', type:'number'},
       {key:'motorEfficiency', label:'电机效率', unit:'%', type:'percent'},
-      {key:'acHours', label:'年空调运行小时', unit:'h', type:'number'},
-      {key:'airflow', label:'设备排风量', unit:'m³/h', type:'number'},
-      {key:'ventMode', label:'排风模式', unit:'', type:'select', options:[{value:'internal',label:'内循环'},{value:'external',label:'外排'}]}
+      {key:'ieLevel', label:'能效等级', unit:'', type:'select', options:[
+        {value:'',label:'—'},
+        {value:'IE5',label:'IE 5',title:'永磁同步技术'},
+        {value:'IE3',label:'IE 3',title:'典型工业异步电机'}
+      ]},
+      {key:'airflow', label:'设备风量', unit:'m³/h', type:'number'},
+      {key:'ventMode', label:'排放模式', unit:'', type:'select', options:[{value:'internal',label:'内排'},{value:'external',label:'外排'}]}
     ]},
-    {id:'m4', name:'空调补偿', unit:'元/年', scope:'unit', autoCalc:true, formula:'coolingLoad / EER × H_ac × P_elec'}
+    {id:'m4', name:'空调补偿', unit:'元/年', scope:'unit', autoCalc:true, formula:'(显热负荷 + 潜热负荷) ÷ EER × H_ac × P_elec\n\n显热负荷 = Q × ΔT × k_air ÷ 1000\n潜热负荷 = Q × Δd × k_latent ÷ 1000\n\n仅外排方案产生此费用\nQ = 设备风量, ΔT = 温差, Δd = 湿度差（全局参数）\nk_air = 空气热容, k_latent = 潜热系数\nEER = 能效比, H_ac = 空调运行小时（全局参数）', fields:[
+      {key:'acHours', label:'空调运行时长', unit:'h/年', type:'number', shared:true}
+    ]}
   ]},
   {group:'耗材与维护', modules:[
-    {id:'m3', name:'滤芯更换', unit:'元/年', scope:'unit', required:true, fields:[
-      {key:'f1_count', label:'一级数量', unit:'只', type:'number'},
-      {key:'f1_price', label:'一级单价', unit:'元', type:'number', required:true},
-      {key:'f1_life', label:'一级寿命', unit:'月', type:'number', required:true},
-      {key:'f1_time', label:'一级更换时间', unit:'h', type:'number', required:true},
-      {key:'f2_count', label:'二级数量', unit:'只', type:'number'},
-      {key:'f2_price', label:'二级单价', unit:'元', type:'number', required:true},
-      {key:'f2_life', label:'二级寿命', unit:'月', type:'number', required:true},
-      {key:'f2_time', label:'二级更换时间', unit:'h', type:'number', required:true},
-      {key:'f3_count', label:'HEPA数量', unit:'只', type:'number'},
-      {key:'f3_price', label:'HEPA单价', unit:'元', type:'number', required:true},
-      {key:'f3_life', label:'HEPA寿命', unit:'月', type:'number', required:true},
-      {key:'f3_time', label:'HEPA更换时间', unit:'h', type:'number', required:true}
+    {id:'m3', name:'滤芯更换', unit:'元/年', scope:'unit', fields:[
+      {key:'f1_count', label:'一级数量', unit:'只', type:'number', types:['filter']},
+      {key:'f1_price', label:'一级单价', unit:'元', type:'number', types:['filter']},
+      {key:'f1_life', label:'一级寿命', unit:'月', type:'number', types:['filter']},
+      {key:'f1_time', label:'一级更换时间', unit:'h', type:'number', types:['filter']},
+      {key:'f2_count', label:'二级数量', unit:'只', type:'number', types:['filter']},
+      {key:'f2_price', label:'二级单价', unit:'元', type:'number', types:['filter']},
+      {key:'f2_life', label:'二级寿命', unit:'月', type:'number', types:['filter']},
+      {key:'f2_time', label:'二级更换时间', unit:'h', type:'number', types:['filter']},
+      {key:'f3_count', label:'三级数量', unit:'只', type:'number', types:['filter']},
+      {key:'f3_price', label:'三级单价', unit:'元', type:'number', types:['filter']},
+      {key:'f3_life', label:'三级寿命', unit:'月', type:'number', types:['filter']},
+      {key:'f3_time', label:'三级更换时间', unit:'h', type:'number', types:['filter']},
+      {key:'f4_count', label:'四级数量', unit:'只', type:'number', types:['filter']},
+      {key:'f4_price', label:'四级单价', unit:'元', type:'number', types:['filter']},
+      {key:'f4_life', label:'四级寿命', unit:'月', type:'number', types:['filter']},
+      {key:'f4_time', label:'四级更换时间', unit:'h', type:'number', types:['filter']},
+      {key:'f5_count', label:'HEPA数量', unit:'只', type:'number'},
+      {key:'f5_price', label:'HEPA单价', unit:'元', type:'number'},
+      {key:'f5_life', label:'HEPA寿命', unit:'月', type:'number'},
+      {key:'f5_time', label:'HEPA更换时间', unit:'h', type:'number'}
+    ]},
+    {id:'m14', name:'静电式清洗维护', unit:'元/年', scope:'unit', types:['electrostatic'], fields:[
+      {key:'cleanFreq', label:'清洗频率', unit:'次/年', type:'number', types:['electrostatic']},
+      {key:'cleanDuration', label:'单次清洗时长', unit:'h', type:'number', types:['electrostatic']},
+      {key:'cleanWorkers', label:'清洗人工数', unit:'人', type:'number', types:['electrostatic']}
     ]},
     {id:'m11', name:'停机损失', unit:'元/年', scope:'unit', autoCalc:true, formula:'T_down × (12/寿命₁) + N_fault × T_repair\n\nT_down = 滤芯更换时间\nN_fault = 年故障次数\nT_repair = 故障修复时间', fields:[
       {key:'faultCount', label:'年故障次数', unit:'次', type:'number'},
       {key:'faultRepairTime', label:'单次故障修复时间', unit:'h', type:'number'}
     ]},
-    {id:'m13', name:'危废处理', unit:'元/年', scope:'unit', autoCalc:true, formula:'Σ (12 ÷ 寿命ᵢ) × 数量ᵢ × P_haz × N\n\ni = 一级 / 二级 / HEPA滤芯\nP_haz = 危废处理单价（元/只）\nN = 过滤器台数', fields:[
-      {key:'wasteFilters', label:'年废滤芯数（自动）', unit:'只', type:'auto'}
+    {id:'m13', name:'危废处理', unit:'元/年', scope:'unit', autoCalc:true, formula:'滤芯式：年废滤芯数 × 废弃滤芯处理单价 × N\n静电式：单次清洗废水量 × 废水处理单价 × 清洗频率 × N\n\nN = 型号台数', fields:[
+      {key:'wasteQty', label:'危废量', type:'wasteQty'},
+      {key:'wastePrice', label:'处理单价', type:'wastePrice'}
     ]}
   ]},
   {group:'风险与人员', modules:[
@@ -730,20 +811,21 @@ const OPEX_MODULES = [
     {id:'m7', name:'员工缺勤', unit:'元/年', scope:'workshop', fields:[
       {key:'sickDays', label:'人均年增病假天数', unit:'天', type:'number'}
     ]},
-    {id:'m8', name:'火灾风险', unit:'元/年', scope:'unit', fields:[
+    {id:'m8', name:'火灾风险', unit:'元/年', scope:'workshop', fields:[
       {key:'fireProbability', label:'年发生概率', unit:'%', type:'percent'}
     ]}
   ]},
   {group:'回收收益', modules:[
-    {id:'m9', name:'切削液回收', unit:'元/年', scope:'unit', autoCalc:true, formula:'V_oil × η_rec × P_oil（负成本=收益）', fields:[
-      {key:'oilRecoveryRate', label:'油回收率', unit:'%', type:'percent'}
+    {id:'m9', name:'切削液回收', unit:'元/年', scope:'unit', autoCalc:true, formula:'回收原液重量 × 原液单价（负成本=收益）\n\n回收原液重量 = 出口浓度 × 风量 × 运行时间 × 回收率 ÷ 稀释液原液浓度\n\n稀释液原液浓度在Step1基本工况中统一设置', fields:[
+      {key:'outletConcentration', label:'出口浓度', unit:'mg/m³', type:'number'},
+      {key:'oilRecoveryRate', label:'回收率', unit:'%', type:'percent'}
     ]}
   ]}
 ];
 
 const SCENARIO_LABELS = {
-  absolent: 'Absolent',
-  competitor: '其他产品',
+  absolent: 'Absolent解决方案',
+  competitor: '其他品牌过滤方案',
   notInstalled: '未安装'
 };
 const SCENARIO_COLORS = {
@@ -755,22 +837,23 @@ const SCENARIO_COLORS = {
 // Module calculation formulas for hover tooltips
 const MODULE_FORMULAS = {
   capex: 'CAPEX = (采购价 + 安装费) × 台数 + 噪音治理一次性成本\n\n噪音治理（一次性）：\n≤60dB: 0 元\n61-70dB: 2000 + (dB−60) × 300\n71-80dB: 5000 + (dB−70) × 1000\n>80dB: 15000 + (dB−80) × 5000',
-  m2: '电机能耗\n= P_in × H × P_elec × N\n\nP_in = P_motor ÷ η_motor（输入功率）\nH = 年运行小时\nP_elec = 工业电价\nN = 过滤器台数',
-  m3: '滤芯更换\n= Σ [ (12 ÷ 寿命ᵢ) × (数量ᵢ × 单价ᵢ + 更换时间ᵢ × C_labor) ] × N\n\ni = 一级 / 二级 / HEPA滤芯\nC_labor = 人工时薪\nN = 过滤器台数',
-  m4: '空调补偿\n= (Q × ΔT × k_air ÷ 1000) ÷ EER × H_ac × P_elec\n\n仅外排方案产生此费用\nQ = 排风量, ΔT = 温差\nk_air = 空气热容, EER = 能效比\nH_ac = 空调运行小时',
-  m6: '合规与环保处理\n= 年合规成本（含废气处理）\n\n涵盖：环保检测、合规审计、排放许可、\n未安装场景的末端废气处理等\n\n按车间计算，不乘以台数',
-  m7: '员工缺勤\n= 车间人数 × 病假天数 × 日均工资 × α\n\nα = 缺勤系数\n按车间计算，不乘以台数',
-  m8: '火灾风险\n= L_fire × P_fire × N\n\nL_fire = 火灾单次损失\nP_fire = 年发生概率\nN = 过滤器台数',
-  m9: '切削液回收（收益项）\n= − V_oil × η_rec × P_oil × N\n\n负值 = 收益（在汇总中自动扣减）\nV_oil = 单台切削液消耗\nη_rec = 油回收率\nP_oil = 切削液单价\nN = 过滤器台数',
-  m11: '停机损失\n= (n × T_filter + N_fault × T_repair) × V_prod × N\n\nn = 年滤芯更换次数 = 12 ÷ 寿命₁\nT_filter = 滤芯更换时间\nN_fault = 年故障次数\nT_repair = 单次故障修复时间\nV_prod = 产能价值（元/h）\nN = 过滤器台数',
-  m13: '危废处理\n= Σ (12 ÷ 寿命ᵢ) × 数量ᵢ × P_haz × N\n\ni = 一级 / 二级 / HEPA滤芯\nP_haz = 危废处理单价（元/只）\nN = 过滤器台数'
+  m2: '电机能耗\n= P_in × 0.8 × H × P_elec × N\n\nP_in = P_rated ÷ η_motor（输入功率）\nη_motor = IE数据表匹配效率（选IE3/IE5时自动填入）\n0.8 = 负载系数（设备非满载运行）\nH = 年运行小时\nP_elec = 工业电价\nN = 型号台数',
+  m3: '滤芯更换\n= Σ [ (12 ÷ 寿命ᵢ) × (数量ᵢ × 单价ᵢ + 更换时间ᵢ × C_labor) ] × N\n\ni = 一级 / 二级 / 三级 / 四级 / HEPA滤芯\nC_labor = 人工时薪\nN = 型号台数',
+  m4: '空调补偿\n= (显热负荷 + 潜热负荷) ÷ EER × H_ac × P_elec × N\n\n显热负荷 = Q × ΔT × k_air ÷ 1000\n潜热负荷 = Q × Δd × k_latent ÷ 1000\n\n仅外排方案产生此费用\nQ = 设备风量, ΔT = 温差, Δd = 湿度差（全局参数）\nk_air = 空气热容, k_latent = 潜热系数\nEER = 能效比, H_ac = 空调运行小时（全局参数）\nP_elec = 工业电价, N = 型号台数',
+  m6: '合规与环保处理\n= 年合规成本（含废气处理）\n\n涵盖：环保检测、合规审计、排放许可、\n未安装场景的末端废气处理等\n\n按方案级计算，不区分型号，不乘以台数',
+  m7: '员工缺勤\n= 车间人数 × 病假天数 × 日均工资 × α\n\nα = 缺勤系数\n按方案级计算，不区分型号，不乘以台数',
+  m8: '火灾风险\n= L_fire × P_fire × N_total\n\nL_fire = 火灾单次损失\nP_fire = 年发生概率（方案级，不区分型号）\nN_total = 方案总台数\n\n按方案级计算，不按型号重复',
+  m9: '切削液回收（收益项）\n= − 回收原液重量 × 原液单价 × N\n\n回收原液重量(吨) = 出口浓度 × 风量 × 运行时间 × 回收率 × 100 ÷ (稀释液原液浓度 × 10⁹)\n\n出口浓度: mg/m³\n风量: m³/h\n运行时间: h/年\n回收率: %\n稀释液原液浓度: %\n原液单价: 元/吨\nN = 型号台数',
+  m11: '停机损失\n= (n × T_filter + N_fault × T_repair) × V_prod × N\n\nn = 12 ÷ 一级滤芯寿命\nT_filter = 所有在用滤芯的更换时间之和（数量>0的各级滤芯）\nN_fault = 年故障次数\nT_repair = 单次故障修复时间\nV_prod = 机床每小时产值（元/h）\nN = 型号台数',
+  m13: '危废处理\n滤芯式：年废滤芯数 × 废弃滤芯处理单价 × N\n静电式：单次清洗废水量 × 废水处理单价 × 清洗频率 × N\n\n年废滤芯数 = Σ (12 ÷ 寿命ᵢ) × 数量ᵢ（自动计算）\nN = 型号台数',
+  m14: '静电式清洗维护\n= 清洗频率 × 单次清洗时长 × 清洗人工数 × C_labor × N\n\nC_labor = 人工时薪\nN = 型号台数\n（仅静电式产生此费用）'
 };
 
 // Group mapping for big categories
 const MODULE_GROUPS = {
   capex: '设备投入',
   m2: '能源消耗', m4: '能源消耗',
-  m3: '耗材与维护', m11: '耗材与维护', m13: '耗材与维护',
+  m3: '耗材与维护', m11: '耗材与维护', m13: '耗材与维护', m14: '耗材与维护',
   m6: '风险与人员', m7: '风险与人员', m8: '风险与人员',
   m9: '回收收益'
 };
@@ -786,7 +869,11 @@ let state = {
   },
   basic: {},
   global: {},
-  params: {},
+  params: {
+    absolent: [],
+    competitor: [],
+    notInstalled: {...DEFAULTS.notInstalled}
+  },
   results: null,
   charts: {},
   subAccordionOpen: {}
@@ -794,7 +881,7 @@ let state = {
 
 // ===================== INIT =====================
 
-const DRAFT_VERSION = 8;
+const DRAFT_VERSION = 22;
 
 function init() {
   // Load from localStorage or use defaults
@@ -809,39 +896,179 @@ function init() {
       }
     } catch(e) {}
   }
-  
-  // Always ensure params are initialized
-  if (!state.params.absolent) state.params.absolent = {...DEFAULTS.absolent};
-  if (!state.params.competitor) state.params.competitor = {...DEFAULTS.competitor};
+
+  // Ensure params are initialized with at least one model
+  if (!state.params.absolent || (Array.isArray(state.params.absolent) && state.params.absolent.length === 0)) {
+    state.params.absolent = [createModel('absolent')];
+  }
+  if (!state.params.competitor || (Array.isArray(state.params.competitor) && state.params.competitor.length === 0)) {
+    state.params.competitor = [createModel('competitor')];
+  }
   if (!state.params.notInstalled) state.params.notInstalled = {...DEFAULTS.notInstalled};
   if (!state.global || Object.keys(state.global).length === 0) state.global = {...DEFAULTS.global};
-  
+
   // Only collect from HTML if draft was not restored
   if (!draftConfirmed) {
     collectBasicInputs();
   }
-  
+
   renderProgressBar();
+  renderModelList('absolent');
+  renderModelList('competitor');
   renderOPEXAccordions();
   setupInputValidation();
   applyStateToUI();
   updateNavButtons();
   setupTooltips();
-  
+
   // Set default report date to today
   const dateEl = document.getElementById('report_date');
   if (dateEl) dateEl.value = new Date().toISOString().slice(0,10);
 }
 
+// ===================== MODEL MANAGEMENT =====================
+
+function createModel(scenario, modelId) {
+  const base = JSON.parse(JSON.stringify(DEFAULTS[scenario]));
+  base.count = 1;
+  base.modelId = modelId || '';
+  base.modelName = '';
+  base.type = scenario === 'competitor' ? 'filter' : 'filter'; // 'filter' | 'electrostatic'
+  return base;
+}
+
+function addModel(scenario) {
+  state.params[scenario].push(createModel(scenario));
+  renderModelList(scenario);
+  renderOPEXAccordions();
+}
+
+function removeModel(scenario, idx) {
+  if (state.params[scenario].length <= 1) {
+    showToast('至少保留一个型号');
+    return;
+  }
+  state.params[scenario].splice(idx, 1);
+  renderModelList(scenario);
+  renderOPEXAccordions();
+}
+
+function updateModelField(scenario, idx, key, val) {
+  if (!state.params[scenario][idx]) return;
+  state.params[scenario][idx][key] = val;
+}
+
+function selectModelPreset(scenario, idx, modelId) {
+  const p = state.params[scenario][idx];
+  if (modelId && PRODUCTS[modelId]) {
+    const preset = PRODUCTS[modelId];
+    const savedPrice = p.purchasePrice;
+    const savedInstall = p.installationFee;
+    Object.assign(p, JSON.parse(JSON.stringify(preset)));
+    p.purchasePrice = savedPrice;
+    p.installationFee = savedInstall;
+    p.modelId = modelId;
+    showToast('已载入 ' + preset.name + ' 参数');
+  } else {
+    const savedPrice = p.purchasePrice;
+    const savedInstall = p.installationFee;
+    Object.assign(p, JSON.parse(JSON.stringify(DEFAULTS[scenario])));
+    p.purchasePrice = savedPrice;
+    p.installationFee = savedInstall;
+    p.modelId = '';
+    p.count = p.count || 1;
+    p.type = scenario === 'competitor' ? 'filter' : 'filter';
+    showToast('已恢复默认值');
+  }
+  renderModelList(scenario);
+  renderOPEXAccordions();
+}
+
+function setCompetitorType(scenario, idx, type) {
+  if (!state.params[scenario][idx]) return;
+  state.params[scenario][idx].type = type;
+  // 静电式默认火灾概率1%，滤芯式恢复0.1%
+  if (Array.isArray(state.params[scenario]) && state.params[scenario][0]) {
+    state.params[scenario][0].fireProbability = (type === 'electrostatic') ? 0.01 : 0.001;
+  }
+  renderModelList(scenario);
+  renderOPEXAccordions();
+}
+
+function renderModelList(scenario) {
+  const container = document.getElementById(scenario + 'Models');
+  if (!container) return;
+  const models = state.params[scenario];
+  if (!Array.isArray(models)) return;
+
+  let html = '';
+  const showIdx = models.length > 1;
+  models.forEach((p, idx) => {
+    const canRemove = models.length > 1;
+    // Header row: model selector/name + count + remove button
+    html += `<div class="model-block">`;
+    html += `<div class="model-block-header">`;
+    if (showIdx) {
+      html += `<div style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--absolent);color:#fff;font-size:13px;font-weight:700;margin-right:8px">${idx+1}</div>`;
+    }
+    html += `<div class="model-fields">`;
+
+    if (scenario === 'absolent') {
+      html += `<div class="form-item" style="flex:0 0 220px"><label>型号</label><select onchange="selectModelPreset('absolent',${idx},this.value)">`;
+      html += `<option value="">— 通用默认 —</option>`;
+      Object.entries(PRODUCTS).forEach(([id, prod]) => {
+        html += `<option value="${id}" ${p.modelId === id ? 'selected' : ''}>${prod.name}</option>`;
+      });
+      html += `</select></div>`;
+    } else {
+      html += `<div class="form-item" style="flex:0 0 160px"><label>型号名称</label><input type="text" value="${p.modelName||''}" placeholder="如：XX-100" onchange="updateModelField('competitor',${idx},'modelName',this.value);renderOPEXAccordions()"></div>`;
+      html += `<div class="form-item" style="flex:0 0 120px"><label>类型</label><select onchange="setCompetitorType('competitor',${idx},this.value)">`;
+      html += `<option value="filter" ${p.type !== 'electrostatic' ? 'selected' : ''}>滤芯式</option>`;
+      html += `<option value="electrostatic" ${p.type === 'electrostatic' ? 'selected' : ''}>静电式</option>`;
+      html += `</select></div>`;
+    }
+
+    // Count
+    html += `<div class="form-item" style="flex:0 0 100px"><label>台数</label><div class="input-wrap"><input type="number" value="${p.count||1}" min="1" onchange="updateModelField('${scenario}',${idx},'count',parseInt(this.value)||1)"><span class="unit">台</span></div></div>`;
+
+    html += `</div>`;
+    if (canRemove) {
+      html += `<button onclick="removeModel('${scenario}',${idx})" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:20px;padding:4px 8px;line-height:1" title="删除型号">×</button>`;
+    }
+    html += `</div>`;
+
+    // CAPEX fields
+    html += `<div class="model-block-body">`;
+    html += `<div class="form-grid" style="grid-template-columns:repeat(3,1fr)">`;
+    html += `<div class="form-item"><label>设备采购价</label><div class="input-wrap"><input type="number" value="${p.purchasePrice ?? ''}" placeholder="待补充" min="0" onchange="updateModelField('${scenario}',${idx},'purchasePrice',this.value?parseFloat(this.value):null)"><span class="unit">元/台</span></div></div>`;
+    html += `<div class="form-item"><label>安装调试费</label><div class="input-wrap"><input type="number" value="${p.installationFee ?? ''}" placeholder="选填" min="0" onchange="updateModelField('${scenario}',${idx},'installationFee',this.value?parseFloat(this.value):0)"><span class="unit">元/台</span></div></div>`;
+    html += `<div class="form-item"><label>设备噪音等级</label><div class="input-wrap"><input type="number" value="${p.noiseDb||0}" onchange="updateModelField('${scenario}',${idx},'noiseDb',parseFloat(this.value)||0);renderModelList('${scenario}')" style="border-color:${(p.noiseDb||0)>60?'var(--warning)':'var(--border)'}"><span class="unit">dB(A)</span></div></div>`;
+    html += `</div>`;
+    html += `</div>`;
+
+    html += `</div>`;
+  });
+
+  // Noise cost at scenario level
+  const maxDb = models.reduce((mx, p) => Math.max(mx, p.noiseDb||0), 0);
+  const scenarioNoiseCost = calcNoiseCost(maxDb);
+  if (scenarioNoiseCost > 0) {
+    html += `<div style="margin-top:4px;margin-bottom:12px;padding:10px 16px;background:var(--absolent-light);border-radius:6px;font-size:13px;color:var(--text-sub)">噪音治理一次性成本（按最高分贝 ${maxDb} dB 计算）：<strong style="color:var(--absolent)">${fmt(scenarioNoiseCost)} 元</strong></div>`;
+  } else {
+    html += `<div style="margin-top:4px;margin-bottom:12px;padding:10px 16px;background:#F4F5F7;border-radius:6px;font-size:12px;color:var(--text-sub)">噪音治理一次性成本：0 元（最高分贝 ${maxDb} dB ≤ 60dB，无需治理）</div>`;
+  }
+
+  container.innerHTML = html;
+}
+
 function collectBasicInputs() {
   state.basic = {
-    filterCount: parseInt(getVal('filterCount', 5)),
-    annualHours: parseFloat(getVal('annualHours', 8760)),
-    elecPrice: parseFloat(getVal('elecPrice', 0.8)),
-    staffCount: parseInt(getVal('staffCount', 20)),
-    oilConsumption: parseFloat(getVal('oilConsumption', 1.5)),
-    oilPrice: parseFloat(getVal('oilPrice', 8000)),
-    productionValue: parseFloat(getVal('productionValue', 2000))
+    annualHours: parseFloat(getVal('annualHours', 7500)),
+    elecPrice: parseFloat(getVal('elecPrice', 0.68)),
+    staffCount: parseInt(getVal('staffCount', 0)),
+    oilPrice: parseFloat(getVal('oilPrice', 50000)),
+    productionValue: parseFloat(getVal('productionValue', 0)),
+    dilutionRatio: parseFloat(getVal('dilutionRatio', 5))
   };
 }
 
@@ -882,6 +1109,12 @@ function validateNumberInput(input) {
     triggerShake(input);
     return false;
   }
+  // Prevent negative values
+  if (num < 0) {
+    input.value = 0;
+    triggerShake(input);
+    return false;
+  }
   // Check for non-numeric characters (except digits, ., -, +, e, E)
   var cleaned = raw.replace(/[eE]/g, '').replace(/[+-]/g, '').replace(/[.]/g, '').replace(/[0-9]/g, '');
   if (cleaned.length > 0) {
@@ -895,6 +1128,17 @@ function validateNumberInput(input) {
   }
   return true;
 }
+
+// Global: prevent negative number input on all number inputs (including dynamically created)
+document.addEventListener('input', function(e) {
+  if (e.target && e.target.type === 'number' && e.target.value !== '') {
+    var v = parseFloat(e.target.value);
+    if (!isNaN(v) && v < 0) {
+      e.target.value = 0;
+      triggerShake(e.target);
+    }
+  }
+});
 
 function setupInputValidation(root) {
   var scope = root || document;
@@ -973,6 +1217,36 @@ function showStep(step) {
   window.scrollTo(0, 0);
 }
 
+// Expand parent accordion (and sub-accordion) so the error element is visible
+function expandAccordionForElement(el) {
+  if (!el) return;
+  // 1. Expand parent .accordion
+  var acc = el.closest('.accordion');
+  if (acc && !acc.classList.contains('open')) {
+    acc.classList.add('open');
+  }
+  // 2. Expand sub-accordion (m3 filter levels) if applicable
+  var subRow = el.closest('tr.sub-acc-body');
+  if (subRow && !subRow.classList.contains('show')) {
+    var subId = subRow.getAttribute('data-subgroup');
+    if (subId) {
+      state.subAccordionOpen[subId] = true;
+      var tbody = subRow.closest('tbody');
+      if (tbody) {
+        tbody.querySelectorAll('tr.sub-acc-body[data-subgroup="' + subId + '"]').forEach(function(r) {
+          r.classList.add('show');
+        });
+        tbody.querySelectorAll('tr.sub-acc-header').forEach(function(h) {
+          var oc = h.getAttribute('onclick') || '';
+          if (oc.indexOf("'" + subId + "'") >= 0) {
+            h.classList.add('open');
+          }
+        });
+      }
+    }
+  }
+}
+
 function updateNavButtons() {
   const prev = document.getElementById('prevBtn');
   const next = document.getElementById('nextBtn');
@@ -1013,80 +1287,135 @@ function toggleScenario(name) {
   renderOPEXAccordions();
 }
 
-// ===================== STEP 2: MODEL SELECTOR =====================
-
-function selectModel() {
-  const modelId = document.getElementById('modelSelect').value;
-  if (modelId && PRODUCTS[modelId]) {
-    const p = PRODUCTS[modelId];
-    // Preserve manually entered price/install, only bring in hardware params
-    const savedPrice = state.params.absolent.purchasePrice;
-    const savedInstall = state.params.absolent.installationFee;
-    state.params.absolent = {...state.params.absolent, ...p};
-    state.params.absolent.purchasePrice = savedPrice;
-    state.params.absolent.installationFee = savedInstall;
-    showToast('已载入 ' + p.name + ' 硬件参数');
-  } else {
-    const savedPrice = state.params.absolent.purchasePrice;
-    const savedInstall = state.params.absolent.installationFee;
-    state.params.absolent = {...DEFAULTS.absolent};
-    state.params.absolent.purchasePrice = savedPrice;
-    state.params.absolent.installationFee = savedInstall;
-    showToast('已恢复通用默认值');
-  }
-  // Update noise dB
-  const noiseEl = document.getElementById('absolent_noiseDb');
-  if (noiseEl) noiseEl.value = state.params.absolent.noiseDb;
-  // Update price/install fields (show "待补充" if null)
-  const priceEl = document.getElementById('absolent_price');
-  if (priceEl) priceEl.value = state.params.absolent.purchasePrice || '';
-  const instEl = document.getElementById('absolent_install');
-  if (instEl) instEl.value = state.params.absolent.installationFee || '';
-  renderOPEXAccordions();
-}
+// ===================== STEP 2: MODEL SELECTOR (replaced by renderModelList / selectModelPreset) =====================
 
 // ===================== STEP 3: OPEX ACCORDION =====================
 
-function renderFieldCell(field, s) {
-  const val = state.params[s][field.key];
-  const isDisabled = (s === 'notInstalled' && ['motorPower','motorEfficiency','f1_count','f1_price','f1_life','f1_time','f2_count','f2_price','f2_life','f2_time','f3_count','f3_price','f3_life','f3_time','noiseDb','oilRecoveryRate','faultCount','faultRepairTime','wasteFilters'].includes(field.key));
-  if (field.type === 'auto') {
-    let autoVal = 0, autoStr = '';
-    if (field.key === 'wasteFilters') {
-      for (let i = 1; i <= 3; i++) {
-        const cnt = state.params[s]['f'+i+'_count'] || 0;
-        const life = state.params[s]['f'+i+'_life'] || 0;
-        if (cnt > 0 && life > 0) autoVal += (12 / life) * cnt;
-      }
-      state.params[s].wasteFilters = autoVal;
-      autoStr = autoVal.toFixed(1) + ' 只';
+function getScenarioType(s) {
+  if (s === 'absolent') return 'filter';
+  if (s === 'notInstalled') return 'filter';
+  if (s === 'competitor') {
+    const models = state.params.competitor;
+    if (Array.isArray(models) && models[0]) return models[0].type || 'filter';
+    return 'filter';
+  }
+  return 'filter';
+}
+
+function renderFieldCellByCol(field, col) {
+  if (field.types && field.types.length > 0) {
+    const sType = getScenarioType(col.scenario);
+    if (!field.types.includes(sType)) {
+      return '<td style="color:var(--text-sub);text-align:center">—</td>';
     }
-    return '<td class="auto-calc">' + autoStr + '</td>';
+  }
+  const p = col.p;
+  const s = col.scenario;
+  const mi = col.modelIndex;
+  const val = p[field.key];
+  const isDisabled = (s === 'notInstalled' && ['motorPower','motorEfficiency','ieLevel','airflow','ventMode','f1_count','f1_price','f1_life','f1_time','f2_count','f2_price','f2_life','f2_time','f3_count','f3_price','f3_life','f3_time','f4_count','f4_price','f4_life','f4_time','f5_count','f5_price','f5_life','f5_time','noiseDb','oilRecoveryRate','outletConcentration','faultCount','faultRepairTime','wasteQty','wastePrice','wasteFilterPrice','wasteWaterVolume','wasteWaterPrice','cleanFreq','cleanDuration','cleanWorkers'].includes(field.key));
+  const unitSuffix = field.unit ? '<span class="unit">' + field.unit + '</span>' : '';
+
+  if (field.type === 'wasteQty') {
+    var mType = p.type || 'filter';
+    if (mType === 'electrostatic') {
+      var wv = p.wasteWaterVolume || 0;
+      return '<td><div class="input-wrap"><input type="number" value="' + wv + '" min="0" onchange="updateParam(\'' + s + "','wasteWaterVolume',parseFloat(this.value)," + mi + ')" ' + (isDisabled?'disabled':'') + '><span class="unit">吨</span></div></td>';
+    }
+    // filter-type: auto-calc waste filter count
+    var autoVal = 0;
+    for (var i = 1; i <= 5; i++) {
+      var cnt = p['f'+i+'_count'] || 0;
+      var life = p['f'+i+'_life'] || 0;
+      if (cnt > 0 && life > 0) autoVal += (12 / life) * cnt;
+    }
+    return '<td class="auto-calc">' + Math.round(autoVal) + ' <span class="unit">只</span></td>';
+  } else if (field.type === 'wastePrice') {
+    var mType2 = p.type || 'filter';
+    if (mType2 === 'electrostatic') {
+      var wp = p.wasteWaterPrice || 0;
+      return '<td><div class="input-wrap"><input type="number" value="' + wp + '" min="0" onchange="updateParam(\'' + s + "','wasteWaterPrice',parseFloat(this.value)," + mi + ')" ' + (isDisabled?'disabled':'') + '><span class="unit">元/吨</span></div></td>';
+    }
+    var wfp = p.wasteFilterPrice || 0;
+    return '<td><div class="input-wrap"><input type="number" value="' + wfp + '" min="0" onchange="updateParam(\'' + s + "','wasteFilterPrice',parseFloat(this.value)," + mi + ')" ' + (isDisabled?'disabled':'') + '><span class="unit">元/只</span></div></td>';
+  } else if (field.type === 'auto') {
+    return '<td class="auto-calc">—</td>';
   } else if (field.type === 'select') {
-    let h = '<td><select onchange="updateParam(\'' + s + "','" + field.key + "',this.value)\" style=\"width:80px;padding:4px\">";
+    var selTitle = '';
+    var matchedOpt = field.options.find(function(o){ return o.value == val; });
+    if (matchedOpt && matchedOpt.title) selTitle = matchedOpt.title;
+    let h = '<td><div class="input-wrap"><select title="' + selTitle + '" onchange="updateParam(\'' + s + "','" + field.key + "',this.value," + mi + ')" style="height:32px;padding:4px 8px;text-align:right;text-align-last:right">';
     field.options.forEach(opt => {
-      h += '<option value="' + opt.value + '" ' + (val==opt.value?'selected':'') + '>' + opt.label + '</option>';
+      h += '<option value="' + opt.value + '" title="' + (opt.title||'') + '" ' + (val==opt.value?'selected':'') + '>' + opt.label + '</option>';
     });
-    h += '</select></td>';
+    h += '</select></div></td>';
     return h;
   } else if (field.type === 'percent') {
-    return '<td><input type="number" value="' + (val ? (val*100).toFixed(1) : 0) + '" step="0.1" style="width:70px" onchange="updateParam(\'' + s + "','" + field.key + "',this.value/100)\" " + (isDisabled?'disabled':'') + '></td>';
+    var ieLocked = (field.key === 'motorEfficiency' && p.ieLevel);
+    var dis = isDisabled || ieLocked;
+    return '<td><div class="input-wrap"><input type="number" value="' + (val ? (val*100).toFixed(1) : 0) + '" step="0.1" min="0" style="' + (ieLocked ? 'background:#f0f0f0;color:var(--text-sub)' : '') + '" onchange="updateParam(\'' + s + "','" + field.key + "',this.value/100," + mi + ')" ' + (dis?'disabled':'') + '>' + unitSuffix + '</div></td>';
   } else {
-    return '<td><input type="number" value="' + (val||0) + '" style="width:70px" onchange="updateParam(\'' + s + "','" + field.key + "',parseFloat(this.value))\" " + (isDisabled?'disabled':'') + '></td>';
+    return '<td><div class="input-wrap"><input type="number" value="' + (val||0) + '" min="0" onchange="updateParam(\'' + s + "','" + field.key + "',parseFloat(this.value)," + mi + ')" ' + (isDisabled?'disabled':'') + '>' + unitSuffix + '</div></td>';
   }
 }
 
-function renderFieldRow(field, activeScenarios, cls, dataAttr, indent) {
-  const reqMark = field.required ? ' <span style="color:var(--absolent)">*</span>' : '';
+function renderWorkshopFieldCell(field, col, colspan) {
+  if (field.types && field.types.length > 0) {
+    const sType = getScenarioType(col.scenario);
+    if (!field.types.includes(sType)) {
+      return '<td colspan="' + colspan + '" style="color:var(--text-sub);text-align:center">—</td>';
+    }
+  }
+  const p = col.p;
+  const s = col.scenario;
+  const val = p[field.key];
+  const isDisabled = (s === 'notInstalled');
+  const unitSuffix = field.unit ? '<span class="unit">' + field.unit + '</span>' : '';
+  if (field.type === 'percent') {
+    return '<td colspan="' + colspan + '"><div class="input-wrap"><input type="number" value="' + (val ? (val*100).toFixed(1) : 0) + '" step="0.1" style="height:32px" onchange="updateWorkshopParam(\'' + s + "','" + field.key + "',this.value/100)\" " + (isDisabled?'disabled':'') + '>' + unitSuffix + '</div></td>';
+  } else {
+    return '<td colspan="' + colspan + '"><div class="input-wrap"><input type="number" value="' + (val||0) + '" style="height:32px" onchange="updateWorkshopParam(\'' + s + "','" + field.key + "',parseFloat(this.value))\" " + (isDisabled?'disabled':'') + '>' + unitSuffix + '</div></td>';
+  }
+}
+
+function renderSharedFieldCell(field, col, colspan) {
+  const s = col.scenario;
+  const val = state.global[field.key] || 0;
+  const isDisabled = (s === 'notInstalled');
+  const unitSuffix = field.unit ? '<span class="unit">' + field.unit + '</span>' : '';
+  return '<td colspan="' + colspan + '"><div class="input-wrap"><input type="number" value="' + val + '" style="height:32px" onchange="state.global.' + field.key + '=parseFloat(this.value)||0;renderOPEXAccordions()" ' + (isDisabled?'disabled':'') + '>' + unitSuffix + '</div></td>';
+}
+
+function renderFieldRowByCol(field, columns, scenarioColumns, cls, dataAttr, indent, mod) {
+  // Skip field if it has restricted types and no active scenario matches
+  if (field.types && field.types.length > 0) {
+    const hasMatch = columns.some(col => field.types.includes(getScenarioType(col.scenario)));
+    if (!hasMatch) return '';
+  }
   const pad = indent || 24;
   var tag = '<tr';
   if (cls) tag += ' class="' + cls + '"';
   if (dataAttr) tag += ' ' + dataAttr;
   tag += '>';
-  let h = tag + '<td style="padding-left:' + pad + 'px;font-size:12px;color:var(--text-sub)">' + field.label + reqMark + (field.unit ? '('+field.unit+')' : '') + '</td>';
-  activeScenarios.forEach(s => {
-    h += renderFieldCell(field, s);
-  });
+  let h = tag + '<td style="padding-left:' + pad + 'px;font-size:12px;color:var(--text-sub)">' + field.label + '</td>';
+  const isWorkshop = mod && mod.scope === 'workshop';
+  if (field.shared) {
+    // Single input spanning ALL columns — one shared value for all scenarios
+    const totalCols = columns.length;
+    const val = state.global[field.key] || 0;
+    const unitSuffix = field.unit ? '<span class="unit">' + field.unit + '</span>' : '';
+  return '<td colspan="' + totalCols + '"><div class="input-wrap"><input type="number" value="' + val + '" min="0" style="height:32px" onchange="state.global.' + field.key + '=parseFloat(this.value)||0;renderOPEXAccordions()">' + unitSuffix + '</div></td>';
+  } else if (isWorkshop) {
+    const seenScenarios = new Set();
+    columns.forEach(col => {
+      if (seenScenarios.has(col.scenario)) return;
+      seenScenarios.add(col.scenario);
+      const colspan = scenarioColumns[col.scenario].length;
+      h += renderWorkshopFieldCell(field, col, colspan);
+    });
+  } else {
+    columns.forEach(col => { h += renderFieldCellByCol(field, col); });
+  }
   h += '</tr>';
   return h;
 }
@@ -1109,7 +1438,32 @@ function renderOPEXAccordions() {
     .filter(([k,v]) => v.checked)
     .map(([k]) => k);
 
-  // Preserve open accordion states before re-render
+  // Build columns: each column = one model
+  const columns = [];
+  const scenarioColumns = {};
+  activeScenarios.forEach(s => {
+    scenarioColumns[s] = [];
+    const models = state.params[s];
+    if (Array.isArray(models)) {
+      models.forEach((p, mi) => {
+        var label;
+        if (s === 'absolent' && p.modelId && PRODUCTS[p.modelId]) label = PRODUCTS[p.modelId].name;
+        else if (p.modelName) label = p.modelName;
+        else if (s === 'notInstalled') label = '未安装';
+        else label = '型号 ' + (mi+1);
+        if (p.type === 'electrostatic') label += '（静电式）';
+        const col = { scenario: s, modelIndex: mi, label: label, color: SCENARIO_COLORS[s], p: p };
+        columns.push(col);
+        scenarioColumns[s].push(col);
+      });
+    } else if (models) {
+      const col = { scenario: s, modelIndex: 0, label: '未安装', color: SCENARIO_COLORS[s], p: models };
+      columns.push(col);
+      scenarioColumns[s] = [col];
+    }
+  });
+
+  // Preserve open accordion states
   const openStates = [];
   container.querySelectorAll('.accordion').forEach(acc => {
     openStates.push(acc.classList.contains('open'));
@@ -1119,70 +1473,94 @@ function renderOPEXAccordions() {
   OPEX_MODULES.forEach((group, gi) => {
     html += `<div class="accordion" id="acc${gi}">
       <div class="accordion-header" onclick="toggleAccordion(${gi})">
-        <div class="accordion-title">${group.group === '耗材与维护' ? '耗材与维护 <span style="color:var(--absolent);font-size:12px">* 滤芯单价/寿命/更换时间为必填</span>' : group.group}</div>
+        <div class="accordion-title">${group.group}</div>
         <div class="accordion-right">
           <span class="accordion-summary" id="accSummary${gi}">点击展开</span>
           <span class="accordion-arrow">▼</span>
         </div>
       </div>
       <div class="accordion-body">`;
-    
-    // Render table
-    html += '<table class="opex-table"><thead><tr><th>参数</th>';
+
+    // Header row 1: scenario names with colspan
+    html += '<table class="opex-table"><thead><tr><th style="font-size:12px;color:var(--text-sub)">参数</th>';
     activeScenarios.forEach(s => {
-      html += `<th style="color:${SCENARIO_COLORS[s]}">${SCENARIO_LABELS[s]}</th>`;
+      const colCount = scenarioColumns[s].length;
+      html += `<th colspan="${colCount}" style="color:${SCENARIO_COLORS[s]};font-size:14px;text-align:center">${SCENARIO_LABELS[s]}</th>`;
     });
-    html += '</tr></thead><tbody>';
-    
-    group.modules.forEach(mod => {
-      html += '<tr class="module-row"><td class="module-name" data-formula="' + (MODULE_FORMULAS[mod.id]||'') + '">' + mod.name + '</td>';
-      activeScenarios.forEach(() => { html += '<td></td>'; });
+    html += '</tr>';
+    // Header row 2: model names (skip for workshop-only groups like 风险与人员)
+    var allWorkshop = group.modules.every(function(m) { return m.scope === 'workshop'; });
+    if (!allWorkshop) {
+      html += '<tr><th></th>';
+      columns.forEach(col => {
+        html += `<th style="font-size:11px;font-weight:400;color:var(--text-sub);line-height:1.5;text-align:center">${col.label}</th>`;
+      });
       html += '</tr>';
-      
+    }
+    html += '</thead><tbody>';
+
+    group.modules.forEach(mod => {
+      if (mod.id === 'm14') {
+        var hasElectrostatic = false;
+        if (state.scenarios.competitor && state.scenarios.competitor.checked) {
+          var compModels = state.params.competitor;
+          if (Array.isArray(compModels)) {
+            hasElectrostatic = compModels.some(function(m) { return m.type === 'electrostatic'; });
+          }
+        }
+        if (!hasElectrostatic) return;
+      }
+      // Module row
+      html += '<tr class="module-row"><td class="module-name" data-formula="' + (MODULE_FORMULAS[mod.id]||'') + '">' + mod.name + '</td>';
+      activeScenarios.forEach(s => {
+        const colCount = scenarioColumns[s].length;
+        html += `<td colspan="${colCount}"></td>`;
+      });
+      html += '</tr>';
+
       if (mod.fields) {
         if (mod.id === 'm3') {
-          // Sub-accordion: group filter fields by level
-          var filterLevels = [['f1','一级滤芯'],['f2','二级滤芯'],['f3','HEPA滤芯']];
+          var filterLevels = [['f1','一级滤芯'],['f2','二级滤芯'],['f3','三级滤芯'],['f4','四级滤芯'],['f5','HEPA滤芯']];
           filterLevels.forEach(function(fl) {
             var subId = 'm3-' + fl[0];
             var isOpen = state.subAccordionOpen[subId];
-            var colCount = activeScenarios.length + 1;
+            var colCount = columns.length + 1;
             html += '<tr class="sub-acc-header' + (isOpen?' open':'') + '" onclick="toggleSubAccordion(\'' + subId + '\', this)"><td colspan="' + colCount + '">' + fl[1] + '<span class="sub-acc-arrow">▼</span></td></tr>';
             mod.fields.filter(function(f) { return f.key.indexOf(fl[0] + '_') === 0; }).forEach(function(field) {
-              html += renderFieldRow(field, activeScenarios, 'sub-acc-body' + (isOpen?' show':''), 'data-subgroup="' + subId + '"', 32);
+              html += renderFieldRowByCol(field, columns, scenarioColumns, 'sub-acc-body' + (isOpen?' show':''), 'data-subgroup="' + subId + '"', 32, mod);
             });
           });
         } else {
           mod.fields.forEach(function(field) {
-            html += renderFieldRow(field, activeScenarios, '', '', 24);
+            html += renderFieldRowByCol(field, columns, scenarioColumns, '', '', 24, mod);
           });
         }
       }
-      
+
       if (mod.autoCalc) {
         html += '<tr><td style="padding-left:24px;font-size:12px;color:var(--text-sub)">计算值</td>';
         activeScenarios.forEach(s => {
-          const val = calcModule(mod.id, state.params[s], state.basic, state.global);
-          html += '<td class="auto-calc">' + fmt(val) + ' 元</td>';
+          const val = calcModuleSum(mod.id, s, state.basic, state.global);
+          const colCount = scenarioColumns[s].length;
+          html += `<td colspan="${colCount}" class="auto-calc">${fmt(val)} 元</td>`;
         });
         html += '</tr>';
       }
     });
-    
+
     // Group total
     html += `<tr class="module-row"><td>小计</td>`;
     activeScenarios.forEach(s => {
       let groupTotal = 0;
-      group.modules.forEach(mod => {
-        groupTotal += calcModule(mod.id, state.params[s], state.basic, state.global);
-      });
-      html += `<td style="font-weight:700">${fmt(groupTotal)} 元</td>`;
+      group.modules.forEach(mod => { groupTotal += calcModuleSum(mod.id, s, state.basic, state.global); });
+      const colCount = scenarioColumns[s].length;
+      html += `<td colspan="${colCount}" style="font-weight:700;text-align:right;padding-right:12px">${fmt(groupTotal)} 元</td>`;
     });
     html += '</tr>';
-    
+
     html += '</tbody></table>';
-    
-    // Global config for this group
+
+    // Global config
     const groupConfigs = getGroupConfigs(group.group);
     if (groupConfigs.length > 0) {
       html += '<div style="margin-top:12px;padding:8px 12px;background:#FAFBFC;border-radius:4px;font-size:12px;color:var(--text-sub)">';
@@ -1192,13 +1570,13 @@ function renderOPEXAccordions() {
       });
       html += '</div>';
     }
-    
+
     html += '</div></div>';
   });
-  
+
   container.innerHTML = html;
 
-  // Restore open accordion states after re-render
+  // Restore open accordion states
   container.querySelectorAll('.accordion').forEach((acc, i) => {
     if (openStates[i]) acc.classList.add('open');
   });
@@ -1206,16 +1584,27 @@ function renderOPEXAccordions() {
   setupInputValidation(container);
 }
 
+function updateWorkshopParam(scenario, key, value) {
+  const models = state.params[scenario];
+  if (Array.isArray(models)) {
+    models.forEach(p => { p[key] = value; });
+  } else {
+    state.params[scenario][key] = value;
+  }
+  renderOPEXAccordions();
+}
+
 function getGroupConfigs(groupName) {
   const configs = {
     '能源消耗': [
       {key:'tempDiff', label:'温差ΔT', unit:'℃'},
+      {key:'humidityDiff', label:'湿度差Δd', unit:'g/kg'},
+      {key:'kLatent', label:'潜热系数', unit:'Wh/(m³·g/kg)'},
       {key:'eer', label:'能效比(EER)', unit:''},
       {key:'kAir', label:'空气热容', unit:'Wh/(m³·℃)'}
     ],
     '耗材与维护': [
-      {key:'C_labor', label:'人工时薪', unit:'元/h'},
-      {key:'hazardWastePrice', label:'危废处理单价', unit:'元/只'}
+      {key:'C_labor', label:'人工时薪', unit:'元/h'}
     ],
     '风险与人员': [
       {key:'dailyWage', label:'日均工资', unit:'元'},
@@ -1232,8 +1621,36 @@ function toggleAccordion(idx) {
   acc.classList.toggle('open');
 }
 
-function updateParam(scenario, key, value) {
-  state.params[scenario][key] = value;
+function updateParam(scenario, key, value, modelIndex) {
+  const models = state.params[scenario];
+  const useIdx = (modelIndex !== undefined && modelIndex !== null) ? modelIndex : 0;
+  if (Array.isArray(models)) {
+    if (models[useIdx]) models[useIdx][key] = value;
+  } else {
+    state.params[scenario][key] = value;
+  }
+  // IE3/IE5: 从数据表匹配效率，自动填入电机效率（仅对应型号）
+  if (key === 'ieLevel') {
+    var eff = null;
+    if (value) {
+      const m2 = Array.isArray(models) ? models[useIdx] : models;
+      var motorPower = m2 ? m2.motorPower : 0;
+      eff = lookupIEEfficiency(value, motorPower);
+    }
+    if (eff !== null) {
+      const m3 = Array.isArray(models) ? models[useIdx] : models;
+      if (m3) m3.motorEfficiency = eff;
+      else if (state.params[scenario]) state.params[scenario].motorEfficiency = eff;
+    }
+  }
+  // 电机额定功率变更时，若已选IE等级，重新匹配效率
+  if (key === 'motorPower') {
+    const m4 = Array.isArray(models) ? models[useIdx] : models;
+    if (m4 && m4.ieLevel) {
+      var eff2 = lookupIEEfficiency(m4.ieLevel, parseFloat(value));
+      if (eff2) m4.motorEfficiency = eff2;
+    }
+  }
   // Re-render to update auto-calc values
   renderOPEXAccordions();
 }
@@ -1247,19 +1664,44 @@ function calcNoiseCost(db) {
   return 15000 + (db - 80) * 5000;
 }
 
+function calcModuleSum(modId, scenarioKey, basic, g) {
+  const models = state.params[scenarioKey];
+  if (!models) return 0;
+  const list = Array.isArray(models) ? models : [models];
+  // Workshop-level modules: only calculate once using first model
+  if (modId === 'm6' || modId === 'm7') {
+    return calcModule(modId, list[0], basic, g);
+  }
+  if (modId === 'm8') {
+    const totalUnits = list.reduce((sum, p) => sum + (p.count||1), 0);
+    return (g.fireLoss||0) * (list[0].fireProbability||0) * totalUnits;
+  }
+  let total = 0;
+  list.forEach(p => {
+    total += calcModule(modId, p, basic, g);
+  });
+  return total;
+}
+
 function calcModule(modId, p, basic, g) {
-  const fc = basic.filterCount || 1;
+  const fc = p.count || 1;
   const H = basic.annualHours || 0;
   const Pe = basic.elecPrice || 0;
-  
+
   switch(modId) {
     case 'm2': {
-      const Pin = p.motorEfficiency > 0 ? p.motorPower / p.motorEfficiency : 0;
-      return Pin * H * Pe * fc; // per-unit × count
+      // IE等级选择时：从数据表匹配效率，反推输入功率，乘0.8负载系数
+      var eff = p.motorEfficiency || 0;
+      if (p.ieLevel && p.motorPower) {
+        var tableEff = lookupIEEfficiency(p.ieLevel, p.motorPower);
+        if (tableEff) eff = tableEff;
+      }
+      const Pin = eff > 0 ? p.motorPower / eff : 0;
+      return Pin * MOTOR_LOAD_FACTOR * H * Pe * fc;
     }
     case 'm3': {
       let total = 0;
-      for (let i = 1; i <= 3; i++) {
+      for (let i = 1; i <= 5; i++) {
         const c = p['f'+i+'_count']||0, pr = p['f'+i+'_price']||0, l = p['f'+i+'_life']||0, t = p['f'+i+'_time']||0;
         if (l > 0) total += (12/l) * (c * pr + t * g.C_labor);
       }
@@ -1267,8 +1709,10 @@ function calcModule(modId, p, basic, g) {
     }
     case 'm4': {
       if (p.ventMode !== 'external' || !p.airflow) return 0;
-      const coolingLoad = p.airflow * g.tempDiff * g.kAir / 1000;
-      const cost = coolingLoad / g.eer * p.acHours * Pe;
+      const sensibleLoad = p.airflow * g.tempDiff * g.kAir / 1000;
+      const latentLoad = (g.humidityDiff||0) * g.kLatent * p.airflow / 1000;
+      const totalLoad = sensibleLoad + latentLoad;
+      const cost = totalLoad / g.eer * (g.acHours||0) * Pe;
       return p.m4Scope === 'workshop' ? cost : cost * fc;
     }
     case 'm6': {
@@ -1281,106 +1725,232 @@ function calcModule(modId, p, basic, g) {
       return g.fireLoss * (p.fireProbability||0) * fc; // per-unit × count
     }
     case 'm9': {
-      return -basic.oilConsumption * (p.oilRecoveryRate||0) * basic.oilPrice * fc; // negative = income
+      // Recovery formula: outletConcentration * airflow * hours * recoveryRate / dilutionRatio * oilPrice
+      const conc = p.outletConcentration || 0;
+      const airflow = p.airflow || 0;
+      const rate = p.oilRecoveryRate || 0;
+      const dilution = basic.dilutionRatio || 1;
+      // recovered_original_weight (tons) = conc(mg/m³) * airflow(m³/h) * H(h) * rate / (dilution%/100) / 1e9
+      const recoveredTons = conc * airflow * H * rate * 100 / (dilution * 1e9);
+      return -recoveredTons * basic.oilPrice * fc; // negative = income
     }
     case 'm11': {
-      const plannedDowntime = (p.f1_count > 0 ? (p.f1_time||0) : 0) + (p.f2_count > 0 ? (p.f2_time||0) : 0) + (p.f3_count > 0 ? (p.f3_time||0) : 0);
+      let plannedDowntime = 0;
+      for (let i = 1; i <= 5; i++) {
+        if (p['f'+i+'_count'] > 0) plannedDowntime += (p['f'+i+'_time']||0);
+      }
       const unplannedDowntime = (p.faultCount||0) * (p.faultRepairTime||0);
       const nChange = p.f1_life > 0 ? 12/p.f1_life : 0;
       return (nChange * plannedDowntime + unplannedDowntime) * basic.productionValue * fc;
     }
     case 'm13': {
+      if (p.type === 'electrostatic') {
+        // Electrostatic: waste water volume × price × cleaning frequency
+        return (p.wasteWaterVolume||0) * (p.wasteWaterPrice||0) * (p.cleanFreq||0) * fc;
+      }
+      // Filter type: waste filter disposal
       let totalFilters = 0;
-      for (let i = 1; i <= 3; i++) {
+      for (let i = 1; i <= 5; i++) {
         const cnt = p['f'+i+'_count'] || 0;
         const life = p['f'+i+'_life'] || 0;
         if (cnt > 0 && life > 0) totalFilters += (12 / life) * cnt;
       }
-      return totalFilters * g.hazardWastePrice * fc;
+      return totalFilters * (p.wasteFilterPrice||0) * fc;
+    }
+    case 'm14': {
+      // Electrostatic cleaning: freq × duration × workers × labor rate × count
+      if (p.type !== 'electrostatic') return 0;
+      return (p.cleanFreq||0) * (p.cleanDuration||0) * (p.cleanWorkers||0) * g.C_labor * fc;
     }
     default: return 0;
   }
 }
 
 function calcScenario(name) {
-  const p = state.params[name];
+  const models = state.params[name];
   const basic = state.basic;
   const g = state.global;
-  const fc = basic.filterCount;
-  
-  // CAPEX (includes one-time noise treatment cost)
-  const capexPerUnit = (p.purchasePrice||0) + (p.installationFee||0);
-  const equipmentCost = capexPerUnit * fc;
-  const noiseCost = calcNoiseCost(p.noiseDb||0) * fc;
-  const capex = equipmentCost + noiseCost;
-  
-  // Module costs
+
+  // Handle both old single-object and new array formats
+  const modelList = Array.isArray(models) ? models : [models];
+  if (!modelList || modelList.length === 0) {
+    return { capex:0, annualOPEX:0, tco:0, yearly:[0], modules:{}, N:10, useDiscount:false, r:0, noiseCost:0, equipmentCost:0 };
+  }
+
+  let totalCapex = 0, totalEquipment = 0;
   const m = {};
-  ['m2','m3','m4','m6','m7','m8','m9','m11','m13'].forEach(id => {
-    m[id] = calcModule(id, p, basic, g);
+  ['m2','m3','m4','m6','m7','m8','m9','m11','m13','m14'].forEach(id => { m[id] = 0; });
+
+  // Workshop-level modules (m6/m7/m8): 只取第一个型号算一次，不按型号循环
+  const firstModel = modelList[0];
+  const totalUnits = modelList.reduce((sum, p) => sum + (p.count||1), 0);
+  m['m6'] = calcModule('m6', firstModel, basic, g);
+  m['m7'] = calcModule('m7', firstModel, basic, g);
+  // m8: fireProbability 是方案级（取第一型号），但按总台数计算
+  m['m8'] = (g.fireLoss||0) * (firstModel.fireProbability||0) * totalUnits;
+
+  modelList.forEach(p => {
+    const fc = p.count || 1;
+    const capexPerUnit = (p.purchasePrice||0) + (p.installationFee||0);
+    const equipmentCost = capexPerUnit * fc;
+    totalCapex += equipmentCost;
+    totalEquipment += equipmentCost;
+
+    ['m2','m3','m4','m9','m11','m13','m14'].forEach(id => {
+      m[id] += calcModule(id, p, basic, g);
+    });
   });
-  
+
+  // Noise cost: one-time per scenario, based on highest dB across all models
+  const maxDb = modelList.reduce((mx, p) => Math.max(mx, p.noiseDb||0), 0);
+  const noiseCost = calcNoiseCost(maxDb);
+  totalCapex += noiseCost;
+
+  const capex = totalCapex;
+
   // Total annual OPEX
   const annualOPEX = Object.values(m).reduce((a,b) => a+b, 0);
-  
+
   // TCO calculation
   const N = parseInt(document.getElementById('yearsN').value) || 10;
   const useDiscount = document.getElementById('useDiscount').checked;
   const r = useDiscount ? (parseFloat(document.getElementById('discountRate').value)||5)/100 : 0;
-  
+
   const yearly = [capex]; // Year 0 = CAPEX
   let cumulative = capex;
-  
+
   for (let yr = 1; yr <= N; yr++) {
     const cashFlow = annualOPEX;
     const discounted = useDiscount ? cashFlow / Math.pow(1+r, yr) : cashFlow;
     cumulative += discounted;
     yearly.push(cumulative);
   }
-  
+
   const tco = cumulative;
-  
-  return { capex, annualOPEX, tco, yearly, modules: m, N, useDiscount, r, noiseCost, equipmentCost };
+
+  return { capex, annualOPEX, tco, yearly, modules: m, N, useDiscount, r, noiseCost, equipmentCost: totalEquipment };
 }
 
 function calculate() {
+  try {
   // Guard: ensure Chart.js is loaded
   if (typeof Chart === 'undefined') {
     showToast('图表库正在加载中，请稍后再试');
+    alert('图表库(Chart.js)尚未加载完成，请稍后几秒再点计算。');
     return;
   }
   collectAllParams();
-  
-  // Validate: Absolent filter fields must be filled for filters with count > 0
-  const absParams = state.params.absolent;
-  const missingFields = [];
-  for (let i = 1; i <= 3; i++) {
-    const cnt = absParams['f'+i+'_count'] || 0;
-    if (cnt > 0) {
-      const lvl = i === 1 ? '一级' : (i === 2 ? '二级' : 'HEPA');
-      if ((absParams['f'+i+'_price'] || 0) <= 0) missingFields.push(lvl + '单价');
-      if ((absParams['f'+i+'_life'] || 0) <= 0) missingFields.push(lvl + '寿命');
-      if ((absParams['f'+i+'_time'] || 0) <= 0) missingFields.push(lvl + '更换时间');
+
+  // === 综合校验：收集缺失字段（不拦截计算） ===
+  var missingFields = [];
+  var missingElements = []; // [{el: domElement, step: 1|2|3}]
+  var levelNames = {1:'一级',2:'二级',3:'三级',4:'四级',5:'HEPA'};
+  var scenarioLabels = {absolent:'Absolent', competitor:'其他品牌', notInstalled:'未安装'};
+
+  function findOPEXInput(scenario, fieldKey) {
+    var inputs = document.querySelectorAll('#opexAccordions input[type=number], #opexAccordions select');
+    for (var i = 0; i < inputs.length; i++) {
+      var oc = inputs[i].getAttribute('onchange') || '';
+      if (oc.indexOf("'" + scenario + "'") >= 0 && oc.indexOf("'" + fieldKey + "'") >= 0) {
+        return inputs[i];
+      }
     }
+    return null;
   }
-  if (missingFields.length > 0) {
-    showToast('请填写 Absolent 滤芯参数：' + missingFields.join('、') + '（带*号为必填）');
-    return;
+
+  function findModelInput(scenario, idx, fieldKey) {
+    var container = document.getElementById(scenario + 'Models');
+    if (!container) return null;
+    var inputs = container.querySelectorAll('input[type=number], select');
+    for (var i = 0; i < inputs.length; i++) {
+      var oc = inputs[i].getAttribute('onchange') || '';
+      if (oc.indexOf("'" + fieldKey + "'") >= 0 && oc.indexOf("," + idx + ",") >= 0) {
+        return inputs[i];
+      }
+    }
+    return null;
   }
-  
-  const activeScenarios = Object.entries(state.scenarios)
+
+  // 1. 检查基本工况
+  var basicChecks = [
+    ['annualHours','年运行时间'],['elecPrice','工业电价'],
+    ['staffCount','车间人数'],['oilPrice','切削液单价'],['productionValue','机床每小时产值'],
+    ['dilutionRatio','稀释液原液浓度']
+  ];
+  basicChecks.forEach(function(arr) {
+    var k = arr[0], label = arr[1];
+    var v = state.basic[k];
+    if (v === undefined || v === null || v === '' || isNaN(v) || v <= 0) {
+      missingFields.push('Step1: ' + label);
+      var el = document.getElementById(k);
+      if (el) missingElements.push({el: el, step: 1});
+    }
+  });
+
+  // 2. 检查各启用方案的参数
+  var activeScenarios = Object.entries(state.scenarios)
+    .filter(function(e){ return e[1].checked; })
+    .map(function(e){ return e[0]; });
+
+  activeScenarios.forEach(function(s) {
+    var models = state.params[s];
+    var modelList = Array.isArray(models) ? models : [models];
+    var sLabel = scenarioLabels[s] || s;
+
+    modelList.forEach(function(p, idx) {
+      var modelLabel = sLabel + (modelList.length > 1 ? ' #' + (idx+1) : '');
+
+      // 滤芯式：检查有数量的滤芯是否填了单价/寿命/更换时间
+      if (p.type !== 'electrostatic') {
+        for (var i = 1; i <= 5; i++) {
+          var cnt = p['f'+i+'_count'] || 0;
+          if (cnt > 0) {
+            var lvl = levelNames[i];
+            var fk = 'f'+i+'_price', fl = 'f'+i+'_life', ft = 'f'+i+'_time';
+            if ((p[fk] || 0) <= 0) { missingFields.push(modelLabel + ' ' + lvl + '单价'); var e = findOPEXInput(s, fk); if (e) missingElements.push({el:e, step:3}); }
+            if ((p[fl] || 0) <= 0) { missingFields.push(modelLabel + ' ' + lvl + '寿命'); var e2 = findOPEXInput(s, fl); if (e2) missingElements.push({el:e2, step:3}); }
+            if ((p[ft] || 0) <= 0) { missingFields.push(modelLabel + ' ' + lvl + '更换时间'); var e3 = findOPEXInput(s, ft); if (e3) missingElements.push({el:e3, step:3}); }
+          }
+        }
+      }
+
+      // 外排方案：检查空调补偿相关字段
+      if (p.ventMode === 'external' && s !== 'notInstalled') {
+        if ((p.airflow || 0) <= 0) { missingFields.push(modelLabel + ' 设备风量'); var e = findOPEXInput(s, 'airflow'); if (e) missingElements.push({el:e, step:3}); }
+      }
+
+      // 电机能耗：检查电机功率和效率
+      if (s !== 'notInstalled') {
+        if ((p.motorPower || 0) <= 0) { missingFields.push(modelLabel + ' 电机额定功率'); var e = findModelInput(s, idx, 'motorPower'); if (e) missingElements.push({el:e, step:2}); }
+        if (!p.ieLevel && (p.motorEfficiency || 0) <= 0) {
+          missingFields.push(modelLabel + ' 电机效率（或选择能效等级）');
+          var e2 = findModelInput(s, idx, 'motorEfficiency') || findOPEXInput(s, 'ieLevel'); if (e2) missingElements.push({el:e2, step: e2 === findOPEXInput(s, 'ieLevel') ? 3 : 2});
+        }
+      }
+    });
+  });
+
+  // 标记缺失字段红色边框（不拦截计算）
+  missingElements.forEach(function(m) {
+    if (m.el) {
+      m.el.classList.add('is-error');
+      if (m.el.tagName === 'SELECT') m.el.style.outline = '2px solid var(--danger)';
+    }
+  });
+
+  const activeScenarioKeys = Object.entries(state.scenarios)
     .filter(([k,v]) => v.checked)
     .map(([k]) => k);
   
   const results = {};
-  activeScenarios.forEach(s => {
+  activeScenarioKeys.forEach(s => {
     results[s] = calcScenario(s);
   });
   
   // Calculate comparison metrics
   const comparisons = {};
   if (results.absolent) {
-    activeScenarios.filter(s => s !== 'absolent').forEach(s => {
+    activeScenarioKeys.filter(s => s !== 'absolent').forEach(s => {
       const a = results.absolent;
       const b = results[s];
       const dTCO = b.tco - a.tco; // positive = Absolent cheaper
@@ -1393,10 +1963,40 @@ function calculate() {
     });
   }
   
-  state.results = { scenarios: results, comparisons, activeScenarios };
+  state.results = { scenarios: results, comparisons, activeScenarios: activeScenarioKeys };
   
   renderResults();
   showStep(4);
+
+  // 计算后提醒：展示缺失/为0的字段
+  var dwEl = document.getElementById('dataWarning');
+  if (missingFields.length > 0) {
+    if (dwEl) {
+      dwEl.innerHTML = '<strong>数据提醒：</strong>以下 ' + missingFields.length + ' 项字段为0或未填，相关计算结果可能为0或不准确：\n' +
+        missingFields.map(function(f) { return '• ' + f; }).join('\n') +
+        '\n可返回对应步骤补充后重新计算。';
+      dwEl.style.whiteSpace = 'pre-line';
+      dwEl.style.display = 'block';
+    }
+    showToast('有 ' + missingFields.length + ' 项数据未填，结果仅供参考');
+  } else {
+    if (dwEl) dwEl.style.display = 'none';
+  }
+
+  // 清除 is-error 标记（3秒后）
+  setTimeout(function() {
+    missingElements.forEach(function(m) {
+      if (m.el) {
+        m.el.classList.remove('is-error');
+        if (m.el.tagName === 'SELECT') m.el.style.outline = '';
+      }
+    });
+  }, 5000);
+
+  } catch(err) {
+    console.error('calculate error:', err);
+    alert('计算出错: ' + err.message + '\n\n请截图反馈，谢谢！');
+  }
 }
 
 function findCrossover(arrA, arrB) {
@@ -1421,14 +2021,16 @@ function renderResults() {
   
   // Description
   const labels = activeScenarios.map(s => SCENARIO_LABELS[s]).join(' vs ');
-  document.getElementById('step4Desc').textContent = `${labels} — ${state.basic.filterCount}台过滤器 × ${document.getElementById('yearsN').value}年`;
+  document.getElementById('step4Desc').textContent = `${labels} — ${document.getElementById('yearsN').value}年`;
   
   // Warning if Absolent price not filled
   const warnEl = document.getElementById('priceWarning');
   if (warnEl) {
-    if (state.params.absolent.purchasePrice === null || state.params.absolent.installationFee === null) {
+    const absModels = state.params.absolent;
+    const hasMissing = (Array.isArray(absModels) ? absModels : [absModels]).some(p => p.purchasePrice === null || p.purchasePrice === undefined);
+    if (hasMissing) {
       warnEl.style.display = 'block';
-      warnEl.textContent = '⚠️ Absolent 采购价/安装费未填写（显示为"待补充"），当前 CAPEX 按零计算，请回到 Step 2 补充价格后重新计算。';
+      warnEl.textContent = '⚠️ Absolent 采购价未填写（显示为"待补充"），当前 CAPEX 按零计算，请回到 Step 2 补充价格后重新计算。';
     } else {
       warnEl.style.display = 'none';
     }
@@ -1463,21 +2065,25 @@ function renderMetricCards(comparisons, activeScenarios) {
     var dTCOStr = fmt(c.dTCO);
     var paybackStr = paybackText;
     var crossoverStr = crossoverText;
-    html += `<div class="metric-card ${dTCOPositive?'positive':'negative'}">
-      <div class="label module-name" data-formula="ΔTCO = 对比方案TCO − Absolent TCO\n\n正值 = Absolent 更省钱\n负值 = Absolent 更贵">ΔTCO（总节省）</div>
-      <div class="value">${dTCOStr}</div>
-      <div class="sub">元 / ${document.getElementById('yearsN').value}年</div>
+    html += `<div class="metric-card highlight ${dTCOPositive?'positive':'negative'}">
+      <div class="label module-name" data-formula="ΔTCO = 对比方案TCO − Absolent TCO\n\n正值 = Absolent 更省钱\n负值 = Absolent 更贵" style="color:rgba(255,255,255,.85)">ΔTCO（总节省）</div>
+      <div class="value" style="color:#fff">${dTCOStr}</div>
+      <div class="sub" style="color:rgba(255,255,255,.7)">元 / ${document.getElementById('yearsN').value}年</div>
     </div>`;
-    html += `<div class="metric-card">
+    const useDisc = document.getElementById('useDiscount').checked;
+    if (useDisc) {
+      html += `<div class="metric-card">
+      <div class="label module-name" data-formula="交叉年 = 累计TCO反超点\n\nAbsolent CAPEX 较高，但年度OPEX更低\n当累计节省 = ΔCAPEX 时，即为交叉年\n\n折现模式下，后期OPEX节省会被折现因子缩减\n因此交叉年 > 静态回收期\n\n交叉年之前：Absolent 累计成本更高\n交叉年之后：Absolent 累计成本更低">交叉年（折现）</div>
+      <div class="value" style="color:var(--absolent)">${crossoverStr}</div>
+      <div class="sub">累计成本反超点</div>
+    </div>`;
+    } else {
+      html += `<div class="metric-card">
       <div class="label module-name" data-formula="回收期 = ΔCAPEX ÷ |年OPEX差|\n\nΔCAPEX = Absolent CAPEX − 对比方案 CAPEX\n年OPEX差 = 对比方案年OPEX − Absolent年OPEX\n\n表示多投的设备成本几年能通过运营节省收回">回收期</div>
       <div class="value" style="color:var(--absolent)">${paybackStr}</div>
       <div class="sub">ΔCAPEX ÷ |年OPEX差|</div>
     </div>`;
-    html += `<div class="metric-card">
-      <div class="label module-name" data-formula="交叉年 = 累计TCO反超点\n\nAbsolent CAPEX 较高，但年度OPEX更低\n当累计节省 = ΔCAPEX 时，即为交叉年\n\n交叉年之前：Absolent 累计成本更高\n交叉年之后：Absolent 累计成本更低">交叉年</div>
-      <div class="value" style="color:var(--absolent)">${crossoverStr}</div>
-      <div class="sub">累计成本反超点</div>
-    </div>`;
+    }
     html += `</div>`;
   });
   
@@ -1544,7 +2150,7 @@ function renderWaterfallChart(scenarios, activeScenarios) {
   const groupLabels = ['能源消耗','耗材与维护','风险与人员','回收收益'];
   const groupMap = {
     '能源消耗': ['m2','m4'],
-    '耗材与维护': ['m3','m11','m13'],
+    '耗材与维护': ['m3','m11','m13','m14'],
     '风险与人员': ['m6','m7','m8'],
     '回收收益': ['m9']
   };
@@ -1684,8 +2290,20 @@ function renderWaterfallChart(scenarios, activeScenarios) {
   });
 }
 
+function toggleBreakdown() {
+  var content = document.getElementById('breakdownContent');
+  var arrow = document.getElementById('breakdownArrow');
+  if (content.style.display === 'none') {
+    content.style.display = 'block';
+    arrow.style.transform = 'rotate(180deg)';
+  } else {
+    content.style.display = 'none';
+    arrow.style.transform = '';
+  }
+}
+
 function renderBreakdownTable(scenarios, activeScenarios) {
-  const container = document.getElementById('breakdownTable');
+  const container = document.getElementById('breakdownContent');
   const moduleInfo = [
     {id:'equipmentCost', name:'设备采购+安装', group:'设备投入', scope:''},
     {id:'noiseCost', name:'噪音治理（一次性）', group:'设备投入', scope:''},
@@ -1694,9 +2312,10 @@ function renderBreakdownTable(scenarios, activeScenarios) {
     {id:'m3', name:'滤芯更换', group:'耗材与维护', scope:'/台×年'},
     {id:'m11', name:'停机损失', group:'耗材与维护', scope:'/台×年'},
     {id:'m13', name:'危废处理', group:'耗材与维护', scope:'/台×年'},
+    {id:'m14', name:'静电式清洗维护', group:'耗材与维护', scope:'/台×年'},
     {id:'m6', name:'合规与环保处理', group:'风险与人员', scope:'/车间×年'},
     {id:'m7', name:'员工缺勤', group:'风险与人员', scope:'/车间×年'},
-    {id:'m8', name:'火灾风险', group:'风险与人员', scope:'/台×年'},
+    {id:'m8', name:'火灾风险', group:'风险与人员', scope:'/方案×年'},
     {id:'m9', name:'切削液回收', group:'回收收益', scope:'/台×年'}
   ];
   
@@ -1711,49 +2330,19 @@ function renderBreakdownTable(scenarios, activeScenarios) {
     }
   });
   
-  let html = '<table class="result-table"><thead><tr><th class="t-left">成本类型</th><th>小计</th><th class="t-left">项目</th>';
-  activeScenarios.forEach(s => { html += `<th style="color:${SCENARIO_COLORS[s]}">${SCENARIO_LABELS[s]}</th>`; });
-  if (activeScenarios.length > 1) html += '<th>差异</th>';
+  let html = '<table class="result-table"><thead><tr><th class="t-left" style="width:20%">成本类型</th><th class="t-left" style="width:24%">项目</th>';
+  activeScenarios.forEach(s => { html += `<th style="color:${SCENARIO_COLORS[s]};width:${activeScenarios.length>1?'18%':'30%'}">${SCENARIO_LABELS[s]}</th>`; });
+  if (activeScenarios.length > 1) html += '<th style="width:14%">差异</th>';
   html += '</tr></thead><tbody>';
   
   groups.forEach(grp => {
-    // Calculate subtotals for this group
-    const subtotals = {};
-    activeScenarios.forEach(s => {
-      let sum = 0;
-      grp.items.forEach(info => {
-        if (info.id === 'equipmentCost') sum += scenarios[s].equipmentCost;
-        else if (info.id === 'noiseCost') sum += scenarios[s].noiseCost;
-        else if (info.id === 'capex') sum += scenarios[s].capex;
-        else sum += scenarios[s].modules[info.id];
-      });
-      subtotals[s] = sum;
-    });
-    
-    // Build subtotal cell content
-    let subtotalHtml = '<div class="subtotal-cell">';
-    activeScenarios.forEach(s => {
-      subtotalHtml += `<div><span style="color:${SCENARIO_COLORS[s]}">${SCENARIO_LABELS[s]}</span> <strong>${fmt(subtotals[s])}</strong></div>`;
-    });
-    if (activeScenarios.length > 1) {
-      const other = activeScenarios.find(s => s !== 'absolent');
-      if (other) {
-        const diff = subtotals[other] - subtotals.absolent;
-        const cls = diff > 0 ? 'savings' : 'extra';
-        const sign = diff > 0 ? '省 ' : (diff < 0 ? '多 ' : '');
-        subtotalHtml += `<div class="${cls}" style="margin-top:4px;padding-top:4px;border-top:1px solid var(--border)">${sign}${fmt(Math.abs(diff))}</div>`;
-      }
-    }
-    subtotalHtml += '</div>';
-    
     grp.items.forEach((info, idx) => {
       if (idx === 0) {
-        html += `<tr><td rowspan="${grp.items.length}" class="t-left" style="font-weight:600;color:var(--absolent);vertical-align:middle;border-right:2px solid var(--border)">${grp.name}</td>`;
-        html += `<td rowspan="${grp.items.length}" style="vertical-align:middle;border-right:1px solid var(--border);background:#FAFBFC">${subtotalHtml}</td>`;
+        html += `<tr><td rowspan="${grp.items.length}" class="t-left" style="font-weight:600;color:var(--absolent);vertical-align:middle;border-right:2px solid var(--border);font-size:11px">${grp.name}</td>`;
       } else {
         html += '<tr>';
       }
-      html += `<td class="module-name t-left" data-formula="${MODULE_FORMULAS[info.id]||''}">${info.name}<span style="font-size:11px;color:var(--text-sub);display:block">${info.scope}</span></td>`;
+      html += `<td class="module-name t-left" data-formula="${MODULE_FORMULAS[info.id]||''}" style="font-size:12px">${info.name}<span style="font-size:10px;color:var(--text-sub);display:block">${info.scope}</span></td>`;
       const vals = {};
       activeScenarios.forEach(s => {
         let val;
@@ -1778,7 +2367,7 @@ function renderBreakdownTable(scenarios, activeScenarios) {
   });
   
   // Total CAPEX row
-  html += `<tr class="total-row"><td class="t-left"></td><td></td><td class="t-left">CAPEX 合计</td>`;
+  html += `<tr class="total-row"><td class="t-left"></td><td class="t-left">CAPEX 合计</td>`;
   activeScenarios.forEach(s => { html += `<td>${fmt(scenarios[s].capex)}</td>`; });
   if (activeScenarios.length > 1) {
     const other = activeScenarios.find(s => s !== 'absolent');
@@ -1789,7 +2378,7 @@ function renderBreakdownTable(scenarios, activeScenarios) {
   html += '</tr>';
   
   // Total OPEX row
-  html += `<tr class="total-row"><td class="t-left"></td><td></td><td class="t-left">年 OPEX 合计</td>`;
+  html += `<tr class="total-row"><td class="t-left"></td><td class="t-left">年 OPEX 合计</td>`;
   activeScenarios.forEach(s => { html += `<td>${fmt(scenarios[s].annualOPEX)}</td>`; });
   if (activeScenarios.length > 1) {
     const other = activeScenarios.find(s => s !== 'absolent');
@@ -1800,7 +2389,7 @@ function renderBreakdownTable(scenarios, activeScenarios) {
   html += '</tr>';
   
   // TCO row
-  html += `<tr class="total-row"><td class="t-left"></td><td></td><td class="t-left">TCO（${document.getElementById('yearsN').value}年）</td>`;
+  html += `<tr class="total-row"><td class="t-left"></td><td class="t-left">TCO（${document.getElementById('yearsN').value}年）</td>`;
   activeScenarios.forEach(s => { html += `<td>${fmt(scenarios[s].tco)}</td>`; });
   if (activeScenarios.length > 1) {
     const other = activeScenarios.find(s => s !== 'absolent');
@@ -1827,75 +2416,177 @@ function openAdjustPanel() {
   const inputStyle = 'flex:1;min-width:0;padding:4px 6px';
   const unitStyle = 'font-size:11px;color:var(--text-sub);white-space:nowrap';
   
-  // ---- TCO config (年限 + 折现) ----
-  let html = '<div style="font-weight:600;margin-bottom:8px">TCO 配置</div>';
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">';
+  // ---- Search box ----
+  let html = '<input type="text" class="sp-search" placeholder="搜索参数名称…" oninput="filterSidePanel(this.value)">';
+  
+  // ---- TCO config ----
+  html += '<div class="sp-section-title">TCO 配置</div>';
+  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px" data-sp-section="tco">';
   html += `<div><label style="${fieldStyle}">TCO 计算年限</label><div style="${inputWrapStyle}"><input type="number" id="sp_yearsN" value="${N}" min="1" max="15" style="${inputStyle}"><span style="${unitStyle}">年</span></div></div>`;
   html += `<div><label style="${fieldStyle}">启用折现</label><div style="${inputWrapStyle}"><input type="checkbox" id="sp_useDiscount" ${useDiscount?'checked':''} onchange="document.getElementById('sp_discountWrap').style.display=this.checked?'flex':'none'"><span style="${unitStyle}">是</span></div></div>`;
   html += '</div>';
-  html += `<div id="sp_discountWrap" style="display:${useDiscount?'flex':'none'};align-items:center;gap:4px;margin-bottom:16px"><label style="${fieldStyle};margin-right:4px">折现率</label><input type="number" id="sp_discountRate" value="${discountRate}" step="0.5" style="${inputStyle}"><span style="${unitStyle}">%</span></div>`;
+  html += `<div id="sp_discountWrap" style="display:${useDiscount?'flex':'none'};align-items:center;gap:4px;margin-bottom:12px" data-sp-section="tco"><label style="${fieldStyle};margin-right:4px">折现率</label><input type="number" id="sp_discountRate" value="${discountRate}" step="0.5" style="${inputStyle}"><span style="${unitStyle}">%</span></div>`;
   
   // ---- 基本工况 ----
-  html += '<div style="font-weight:600;margin-bottom:8px">基本工况</div>';
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">';
+  html += '<div class="sp-section-title">基本工况</div>';
+  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px" data-sp-section="basic">';
   const basicFields = [
-    ['filterCount','过滤器台数','台'],['annualHours','年运行时间','h'],
+    ['annualHours','年运行时间','h'],
     ['elecPrice','电价','元/kWh'],['staffCount','车间人数','人'],
-    ['oilConsumption','单台切削液消耗','吨/年'],['oilPrice','切削液单价','元/吨'],
-    ['productionValue','产能价值','元/h']
+    ['oilPrice','切削液单价','元/吨'],
+    ['productionValue','机床每小时产值','元/h'],
+    ['dilutionRatio','稀释液原液浓度','%']
   ];
   basicFields.forEach(([key,label,unit]) => {
-    html += `<div><label style="${fieldStyle}">${label}</label><div style="${inputWrapStyle}"><input type="number" id="sp_${key}" value="${state.basic[key]}" style="${inputStyle}"><span style="${unitStyle}">${unit}</span></div></div>`;
+    html += `<div data-sp-field="${label}"><label style="${fieldStyle}">${label}</label><div style="${inputWrapStyle}"><input type="number" id="sp_${key}" value="${state.basic[key]}" style="${inputStyle}"><span style="${unitStyle}">${unit}</span></div></div>`;
   });
   html += '</div>';
   
-  // Absolent params
-  html += '<div style="font-weight:600;margin-bottom:8px">Absolent 参数</div>';
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">';
-  const aFields = [
-    ['motorPower','电机功率','kW'],['motorEfficiency','电机效率','%'],
-    ['f1_life','一级滤芯寿命','月'],['f1_price','一级滤芯单价','元'],
-    ['oilRecoveryRate','油回收率','%'],['noiseDb','噪音dB','dB(A)'],
-    ['airflow','排风量','m³/h'],['acHours','空调小时','h'],
-    ['faultCount','年故障次数','次'],['faultRepairTime','单次修复时间','h']
-  ];
-  aFields.forEach(([key,label,unit]) => {
-    let val = state.params.absolent[key];
-    if (key === 'motorEfficiency' || key === 'oilRecoveryRate') val = (val*100).toFixed(1);
-    html += `<div><label style="${fieldStyle}">${label}</label><div style="${inputWrapStyle}"><input type="number" id="sp_abs_${key}" value="${val}" style="${inputStyle}"><span style="${unitStyle}">${unit}</span></div></div>`;
-  });
-  html += '</div>';
-  
-  // Competitor params (if checked)
-  if (state.scenarios.competitor.checked) {
-    html += '<div style="font-weight:600;margin-bottom:8px">其他产品参数</div>';
-    html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">';
-    aFields.forEach(([key,label,unit]) => {
-      let val = state.params.competitor[key];
-      if (key === 'motorEfficiency' || key === 'oilRecoveryRate') val = (val*100).toFixed(1);
-      html += `<div><label style="${fieldStyle}">${label}</label><div style="${inputWrapStyle}"><input type="number" id="sp_comp_${key}" value="${val}" style="${inputStyle}"><span style="${unitStyle}">${unit}</span></div></div>`;
-    });
-    html += '</div>';
-  }
-  
-  // Global params
-  html += '<div style="font-weight:600;margin-bottom:8px">全局参数</div>';
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
+  // ---- 全局参数 ----
+  html += '<div class="sp-section-title">全局参数</div>';
+  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px" data-sp-section="global">';
   const gFields = [
     ['C_labor','人工时薪','元/h'],['tempDiff','温差ΔT','℃'],
-    ['eer','EER',''],
+    ['humidityDiff','湿度差Δd','g/kg'],['acHours','空调运行时长','h/年'],
+    ['kLatent','潜热系数','Wh/(m³·g/kg)'],['eer','EER',''],
     ['dailyWage','日均工资','元'],['absenceFactor','缺勤系数α',''],
-    ['fireLoss','火灾单次损失','元'],
-    ['hazardWastePrice','危废处理单价','元/只']
+    ['fireLoss','火灾单次损失','元']
   ];
   gFields.forEach(([key,label,unit]) => {
-    html += `<div><label style="${fieldStyle}">${label}</label><div style="${inputWrapStyle}"><input type="number" id="sp_g_${key}" value="${state.global[key]}" style="${inputStyle}"><span style="${unitStyle}">${unit}</span></div></div>`;
+    html += `<div data-sp-field="${label}"><label style="${fieldStyle}">${label}</label><div style="${inputWrapStyle}"><input type="number" id="sp_g_${key}" value="${state.global[key]}" style="${inputStyle}"><span style="${unitStyle}">${unit}</span></div></div>`;
   });
   html += '</div>';
+  
+  // ---- 方案 Tab ----
+  const activeScenarios = Object.entries(state.scenarios).filter(([k,v]) => v.checked).map(([k]) => k);
+  if (activeScenarios.length > 0) {
+    html += '<div class="sp-tab-bar" data-sp-section="tabs">';
+    activeScenarios.forEach((s, i) => {
+      html += `<div class="sp-tab${i===0?' active':''}" onclick="switchSpTab(this,'${s}')">${SCENARIO_LABELS[s]}</div>`;
+    });
+    html += '</div>';
+    
+    // Per-scenario model fields
+    const modelFields = [
+      ['purchasePrice','采购价','元'],
+      ['motorPower','电机功率','kW'],['motorEfficiency','电机效率','%'],
+      ['airflow','设备风量','m³/h'],['noiseDb','噪音dB','dB(A)'],
+      ['f1_count','一级数量','只'],['f1_price','一级单价','元'],['f1_life','一级寿命','月'],
+      ['oilRecoveryRate','回收率','%'],['outletConcentration','出口浓度','mg/m³'],
+      ['faultCount','年故障次数','次'],['faultRepairTime','单次修复时间','h']
+    ];
+    // Workshop-level fields (per scenario, not per model)
+    const workshopFields = [
+      ['complianceCost','年合规成本','元'],
+      ['sickDays','病假天数','天'],
+      ['fireProbability','年火灾概率','%']
+    ];
+    
+    activeScenarios.forEach((s, si) => {
+      html += `<div class="sp-tab-content${si===0?' active':''}" id="sp_tab_${s}" data-sp-section="scenario">`;
+      const models = state.params[s];
+      if (Array.isArray(models)) {
+        models.forEach((p, mi) => {
+          var label;
+          if (s === 'absolent' && p.modelId && PRODUCTS[p.modelId]) label = PRODUCTS[p.modelId].name;
+          else if (p.modelName) label = p.modelName;
+          else if (s === 'notInstalled') label = '未安装';
+          else label = '型号 ' + (mi+1);
+          html += `<div class="sp-model-card" data-sp-field="${label}">`;
+          html += `<div class="sp-model-header" onclick="this.nextElementSibling.classList.toggle('show')">${label}<span style="font-size:10px;color:var(--text-sub)">展开 ▼</span></div>`;
+          html += '<div class="sp-model-body">';
+          html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">';
+          modelFields.forEach(([key,label2,unit]) => {
+            let val = p[key];
+            if (key === 'motorEfficiency' || key === 'oilRecoveryRate') val = val ? (val*100).toFixed(1) : 0;
+            html += `<div data-sp-field="${label2}"><label style="${fieldStyle}">${label2}</label><div style="${inputWrapStyle}"><input type="number" id="sp_${s}_${mi}_${key}" value="${val||0}" style="${inputStyle}"><span style="${unitStyle}">${unit}</span></div></div>`;
+          });
+          html += '</div>';
+          // Waste disposal fields (type-dependent)
+          if (s !== 'notInstalled') {
+            var mType = p.type || 'filter';
+            var wasteFields = mType === 'electrostatic'
+              ? [['wasteWaterVolume','单次清洗废水量','吨'],['wasteWaterPrice','废水处理单价','元/吨']]
+              : [['wasteFilterPrice','废弃滤芯处理单价','元/只']];
+            html += '<div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--border)"><div style="font-size:11px;color:var(--text-sub);margin-bottom:4px">危废处理</div>';
+            html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">';
+            wasteFields.forEach(([key2,label2,unit2]) => {
+              html += `<div data-sp-field="${label2}"><label style="${fieldStyle}">${label2}</label><div style="${inputWrapStyle}"><input type="number" id="sp_${s}_${mi}_${key2}" value="${p[key2]||0}" style="${inputStyle}"><span style="${unitStyle}">${unit2}</span></div></div>`;
+            });
+            html += '</div></div>';
+          }
+          // Workshop-level fields
+          html += '<div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--border)"><div style="font-size:11px;color:var(--text-sub);margin-bottom:4px">方案级参数</div>';
+          html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">';
+          workshopFields.forEach(([key,label2,unit]) => {
+            let val = p[key];
+            if (key === 'fireProbability') val = val ? (val*100).toFixed(2) : 0;
+            html += `<div data-sp-field="${label2}"><label style="${fieldStyle}">${label2}</label><div style="${inputWrapStyle}"><input type="number" id="sp_${s}_${mi}_${key}" value="${val||0}" style="${inputStyle}"><span style="${unitStyle}">${unit}</span></div></div>`;
+          });
+          html += '</div></div>';
+          html += '</div></div>';
+        });
+      }
+      html += '</div>';
+    });
+  }
   
   body.innerHTML = html;
   document.getElementById('sidePanel').classList.add('show');
   document.getElementById('sidePanelOverlay').classList.add('show');
+}
+
+function switchSpTab(el, scenario) {
+  el.parentElement.querySelectorAll('.sp-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  el.parentElement.parentElement.querySelectorAll('.sp-tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('sp_tab_' + scenario).classList.add('active');
+}
+
+function filterSidePanel(keyword) {
+  var kw = (keyword || '').trim().toLowerCase();
+  var sections = document.querySelectorAll('#sidePanelBody [data-sp-section]');
+  var modelCards = document.querySelectorAll('#sidePanelBody .sp-model-card');
+  var fields = document.querySelectorAll('#sidePanelBody [data-sp-field]');
+  
+  if (!kw) {
+    // Reset: show all sections, all fields
+    sections.forEach(s => s.style.display = '');
+    fields.forEach(f => f.style.display = '');
+    modelCards.forEach(c => { c.style.display = ''; });
+    return;
+  }
+  
+  // Hide all sections first
+  sections.forEach(s => s.style.display = 'none');
+  // Show matching fields and their parent sections
+  fields.forEach(f => {
+    var name = (f.getAttribute('data-sp-field') || '').toLowerCase();
+    if (name.indexOf(kw) >= 0) {
+      f.style.display = '';
+      // Show parent section
+      var sec = f.closest('[data-sp-section]');
+      if (sec) sec.style.display = '';
+      // If inside a model card, show it and expand
+      var card = f.closest('.sp-model-card');
+      if (card) {
+        card.style.display = '';
+        var bodyEl = card.querySelector('.sp-model-body');
+        if (bodyEl) bodyEl.classList.add('show');
+      }
+      // If inside a tab content, activate that tab
+      var tabContent = f.closest('.sp-tab-content');
+      if (tabContent) {
+        tabContent.parentElement.querySelectorAll('.sp-tab-content').forEach(c => c.classList.remove('active'));
+        tabContent.classList.add('active');
+        var tabs = tabContent.parentElement.querySelectorAll('.sp-tab');
+        var idx = Array.from(tabContent.parentElement.children).filter(c => c.classList.contains('sp-tab-content')).indexOf(tabContent);
+        if (tabs[idx]) { tabs.forEach(t => t.classList.remove('active')); tabs[idx].classList.add('active'); }
+      }
+    } else {
+      f.style.display = 'none';
+    }
+  });
 }
 
 function closeAdjustPanel() {
@@ -1920,38 +2611,41 @@ function recalculate() {
     document.getElementById('discountRate').value = discountRateEl.value;
   }
   
-  // Collect side panel values
-  const basicKeys = ['filterCount','annualHours','elecPrice','staffCount','oilConsumption','oilPrice','productionValue'];
+  // Collect basic params
+  const basicKeys = ['annualHours','elecPrice','staffCount','oilPrice','productionValue','dilutionRatio'];
   basicKeys.forEach(k => {
     const el = document.getElementById('sp_'+k);
     if (el) state.basic[k] = parseFloat(el.value)||0;
   });
   
-  const absKeys = ['motorPower','motorEfficiency','f1_life','f1_price','oilRecoveryRate','noiseDb','airflow','acHours','faultCount','faultRepairTime'];
-  absKeys.forEach(k => {
-    const el = document.getElementById('sp_abs_'+k);
-    if (el) {
-      let v = parseFloat(el.value)||0;
-      if (k === 'motorEfficiency' || k === 'oilRecoveryRate') v = v/100;
-      state.params.absolent[k] = v;
-    }
-  });
-  
-  if (state.scenarios.competitor.checked) {
-    absKeys.forEach(k => {
-      const el = document.getElementById('sp_comp_'+k);
-      if (el) {
-        let v = parseFloat(el.value)||0;
-        if (k === 'motorEfficiency' || k === 'oilRecoveryRate') v = v/100;
-        state.params.competitor[k] = v;
-      }
-    });
-  }
-  
-  const gKeys = ['C_labor','tempDiff','eer','dailyWage','absenceFactor','fireLoss','hazardWastePrice'];
+  // Collect global params
+  const gKeys = ['C_labor','tempDiff','humidityDiff','acHours','kLatent','eer','dailyWage','absenceFactor','fireLoss'];
   gKeys.forEach(k => {
     const el = document.getElementById('sp_g_'+k);
     if (el) state.global[k] = parseFloat(el.value)||0;
+  });
+  
+  // Collect per-scenario, per-model params
+  const modelFields = ['purchasePrice','motorPower','motorEfficiency','airflow','noiseDb','f1_count','f1_price','f1_life','oilRecoveryRate','outletConcentration','faultCount','faultRepairTime','wasteFilterPrice','wasteWaterVolume','wasteWaterPrice'];
+  const workshopFields = ['complianceCost','sickDays','fireProbability'];
+  const allFields = modelFields.concat(workshopFields);
+  const pctFields = ['motorEfficiency','oilRecoveryRate','fireProbability'];
+  
+  Object.entries(state.scenarios).forEach(([s, sv]) => {
+    if (!sv.checked) return;
+    const models = state.params[s];
+    if (Array.isArray(models)) {
+      models.forEach((p, mi) => {
+        allFields.forEach(k => {
+          const el = document.getElementById('sp_'+s+'_'+mi+'_'+k);
+          if (el) {
+            let v = parseFloat(el.value)||0;
+            if (pctFields.includes(k)) v = v/100;
+            p[k] = v;
+          }
+        });
+      });
+    }
   });
   
   // Sync UI
@@ -1965,55 +2659,26 @@ function recalculate() {
 
 function collectAllParams() {
   collectBasicInputs();
-  
-  // Absolent
-  const noiseEl = document.getElementById('absolent_noiseDb');
-  if (noiseEl) state.params.absolent.noiseDb = parseFloat(noiseEl.value)||0;
-  const absPriceEl = document.getElementById('absolent_price');
-  if (absPriceEl) state.params.absolent.purchasePrice = absPriceEl.value ? parseFloat(absPriceEl.value) : null;
-  const absInstEl = document.getElementById('absolent_install');
-  if (absInstEl) state.params.absolent.installationFee = absInstEl.value ? parseFloat(absInstEl.value) : null;
-  
-  // Competitor
-  if (state.scenarios.competitor.checked) {
-    const fields = ['price','install','noiseDb'];
-    fields.forEach(f => {
-      const el = document.getElementById('competitor_'+f);
-      if (el) {
-        if (f === 'price') state.params.competitor.purchasePrice = parseFloat(el.value)||0;
-        else if (f === 'install') state.params.competitor.installationFee = parseFloat(el.value)||0;
-        else state.params.competitor[f] = parseFloat(el.value)||0;
-      }
-    });
-  }
+  // Model params are already kept in sync via onchange handlers in renderModelList
+  // No need to collect from DOM for absolent/competitor
 }
 
 function syncStateToInputs() {
-  document.getElementById('filterCount').value = state.basic.filterCount;
   document.getElementById('annualHours').value = state.basic.annualHours;
   document.getElementById('elecPrice').value = state.basic.elecPrice;
   document.getElementById('staffCount').value = state.basic.staffCount;
-  document.getElementById('oilConsumption').value = state.basic.oilConsumption;
   document.getElementById('oilPrice').value = state.basic.oilPrice;
   document.getElementById('productionValue').value = state.basic.productionValue;
-  
-  const noiseEl = document.getElementById('absolent_noiseDb');
-  if (noiseEl) noiseEl.value = state.params.absolent.noiseDb;
-  const absPriceEl = document.getElementById('absolent_price');
-  if (absPriceEl) absPriceEl.value = state.params.absolent.purchasePrice || '';
-  const absInstEl = document.getElementById('absolent_install');
-  if (absInstEl) absInstEl.value = state.params.absolent.installationFee || '';
-  
-  if (state.scenarios.competitor.checked) {
-    document.getElementById('competitor_price').value = state.params.competitor.purchasePrice||0;
-    document.getElementById('competitor_install').value = state.params.competitor.installationFee||0;
-    document.getElementById('competitor_noiseDb').value = state.params.competitor.noiseDb||0;
+  if (document.getElementById('dilutionRatio') && state.basic.dilutionRatio) {
+    document.getElementById('dilutionRatio').value = state.basic.dilutionRatio;
   }
 }
 
 function applyStateToUI() {
   syncStateToInputs();
-  
+  renderModelList('absolent');
+  renderModelList('competitor');
+
   // Scenario checkboxes
   ['competitor','notInstalled'].forEach(s => {
     const cardId = s === 'notInstalled' ? 'scenarioNotInstalled' : 'scenario' + s.charAt(0).toUpperCase() + s.slice(1);
@@ -2076,6 +2741,46 @@ function exportScheme() {
   a.click();
   URL.revokeObjectURL(url);
   showToast('方案已导出');
+}
+
+function importScheme() {
+  const input = document.getElementById('importFileInput');
+  input.value = '';
+  input.onchange = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      try {
+        const scheme = JSON.parse(ev.target.result);
+        if (!scheme.basic || !scheme.params) {
+          showToast('文件格式不正确');
+          return;
+        }
+        if (scheme.basic) state.basic = {...state.basic, ...scheme.basic};
+        if (scheme.global) state.global = {...state.global, ...scheme.global};
+        if (scheme.params) state.params = JSON.parse(JSON.stringify(scheme.params));
+        if (scheme.scenarios) state.scenarios = JSON.parse(JSON.stringify(scheme.scenarios));
+        if (scheme.results) state.results = scheme.results;
+        if (scheme.reportInfo) {
+          if (scheme.reportInfo.customer) document.getElementById('report_customer').value = scheme.reportInfo.customer;
+          if (scheme.reportInfo.sales) document.getElementById('report_sales').value = scheme.reportInfo.sales;
+          if (scheme.reportInfo.date) document.getElementById('report_date').value = scheme.reportInfo.date;
+          if (scheme.reportInfo.project) document.getElementById('report_project').value = scheme.reportInfo.project;
+        }
+        applyStateToUI();
+        renderOPEXAccordions();
+        renderProgressBar();
+        updateNavButtons();
+        saveDraft();
+        showToast('方案已导入：' + (scheme.reportInfo?.customer || ''));
+      } catch(err) {
+        showToast('导入失败：' + err.message);
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
 }
 
 let reportWindow = null;
@@ -2164,7 +2869,7 @@ function buildReportHTML() {
   var groupOrder = [
     {name:'设备投入', items:[{id:'equipmentCost',name:'设备采购+安装'},{id:'noiseCost',name:'噪音治理（一次性）'}]},
     {name:'能源消耗', items:[{id:'m2',name:'电机能耗'},{id:'m4',name:'空调补偿'}]},
-    {name:'耗材与维护', items:[{id:'m3',name:'滤芯更换'},{id:'m11',name:'停机损失'},{id:'m13',name:'危废处理'}]},
+    {name:'耗材与维护', items:[{id:'m3',name:'滤芯更换'},{id:'m11',name:'停机损失'},{id:'m13',name:'危废处理'},{id:'m14',name:'静电式清洗维护'}]},
     {name:'风险与人员', items:[{id:'m6',name:'合规与环保处理'},{id:'m7',name:'员工缺勤'},{id:'m8',name:'火灾风险'}]},
     {name:'回收收益', items:[{id:'m9',name:'切削液回收'}]}
   ];
@@ -2311,7 +3016,9 @@ function shareWechat() {
   
   let summary = `Absolent TCO 评估报告\n`;
   summary += `${customer} | ${date}\n`;
-  summary += `${state.basic.filterCount}台 × ${N}年\n\n`;
+  var absModels = Array.isArray(state.params.absolent) ? state.params.absolent : [state.params.absolent];
+  var totalCount = absModels.reduce(function(s,p) { return s + (p.count||1); }, 0);
+  summary += `${totalCount}台 × ${N}年\n\n`;
   
   Object.entries(r.comparisons).forEach(([s, c]) => {
     summary += `【Absolent vs ${SCENARIO_LABELS[s]}】\n`;
@@ -2342,13 +3049,15 @@ function sendEmail() {
   const N = document.getElementById('yearsN').value;
   const customer = document.getElementById('report_customer')?.value || '';
   const date = document.getElementById('report_date')?.value || '';
+  var absModels = Array.isArray(state.params.absolent) ? state.params.absolent : [state.params.absolent];
+  var totalCount = absModels.reduce(function(s,p) { return s + (p.count||1); }, 0);
   
   const subject = `Absolent TCO 评估报告${customer ? ' - ' + customer : ''}`;
   
   let body = `Absolent TCO 评估报告\n`;
   body += `${customer ? '客户：' + customer + '\n' : ''}`;
   body += `${date ? '日期：' + date + '\n' : ''}`;
-  body += `${state.basic.filterCount}台过滤器 × ${N}年\n\n`;
+  body += `${totalCount}台过滤器 × ${N}年\n\n`;
   body += `核心结论：\n`;
   
   Object.entries(r.comparisons).forEach(([s, c]) => {
@@ -2377,7 +3086,7 @@ function fmt(n) {
   if (n === 0) return '0';
   if (!n) return '—';
   const abs = Math.abs(n);
-  if (abs >= 10000) {
+  if (abs >= 1000) {
     return n.toLocaleString('zh-CN', {maximumFractionDigits: 0});
   }
   return n.toLocaleString('zh-CN', {maximumFractionDigits: 1});
@@ -2441,6 +3150,29 @@ function positionTooltip(e) {
 // ===================== START =====================
 
 init();
+
+// Backup: ensure calc button is clickable even if onclick attribute fails
+(function() {
+  var btn = document.getElementById('calcBtn');
+  if (btn && !btn._backupBound) {
+    btn._backupBound = true;
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      if (typeof calculate === 'function') {
+        var orig = btn.textContent;
+        btn.textContent = '计算中...';
+        btn.style.opacity = '0.7';
+        setTimeout(function() {
+          calculate();
+          btn.textContent = orig;
+          btn.style.opacity = '1';
+        }, 50);
+      } else {
+        alert('calculate 函数未定义，页面可能加载不完整，请刷新重试。');
+      }
+    });
+  }
+})();
 </script>
 </body>
 </html>
