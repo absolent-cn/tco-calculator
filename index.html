@@ -1074,7 +1074,7 @@ function collectBasicInputs() {
 
 function getVal(id, fallback) {
   const el = document.getElementById(id);
-  const v = el ? el.value : '';
+  const v = el ? cleanInputValue(el.value) : '';
   return v === '' ? fallback : v;
 }
 
@@ -1083,7 +1083,7 @@ function getVal(id, fallback) {
 var _shakeTimers = {};
 
 function triggerShake(input) {
-  if (!input || input.type !== 'number') return;
+  if (!isDecimalInput(input)) return;
   // Mark error
   input.classList.add('is-error');
   // Restart shake: remove is-shaking, force reflow, re-add
@@ -1101,8 +1101,8 @@ function triggerShake(input) {
 }
 
 function validateNumberInput(input) {
-  if (!input || input.type !== 'number') return true;
-  var raw = input.value;
+  if (!isDecimalInput(input)) return true;
+  var raw = cleanInputValue(input.value);
   if (raw === '' || raw === null) return true; // empty is ok (has fallback)
   var num = parseFloat(raw);
   if (isNaN(num) || !isFinite(num)) {
@@ -1131,8 +1131,8 @@ function validateNumberInput(input) {
 
 // Global: prevent negative number input on all number inputs (including dynamically created)
 document.addEventListener('input', function(e) {
-  if (e.target && e.target.type === 'number' && e.target.value !== '') {
-    var v = parseFloat(e.target.value);
+  if (isDecimalInput(e.target) && e.target.value !== '') {
+    var v = parseFloat(cleanInputValue(e.target.value));
     if (!isNaN(v) && v < 0) {
       e.target.value = 0;
       triggerShake(e.target);
@@ -1142,7 +1142,7 @@ document.addEventListener('input', function(e) {
 
 function setupInputValidation(root) {
   var scope = root || document;
-  var inputs = scope.querySelectorAll('input[type=number]');
+  var inputs = scope.querySelectorAll('input[inputmode="decimal"], input[type="number"]');
   inputs.forEach(function(input) {
     // Skip if already bound
     if (input._shakeBound) return;
@@ -2615,14 +2615,14 @@ function recalculate() {
   const basicKeys = ['annualHours','elecPrice','staffCount','oilPrice','productionValue','dilutionRatio'];
   basicKeys.forEach(k => {
     const el = document.getElementById('sp_'+k);
-    if (el) state.basic[k] = parseFloat(el.value)||0;
+    if (el) state.basic[k] = parseFloat(cleanInputValue(el.value))||0;
   });
   
   // Collect global params
   const gKeys = ['C_labor','tempDiff','humidityDiff','acHours','kLatent','eer','dailyWage','absenceFactor','fireLoss'];
   gKeys.forEach(k => {
     const el = document.getElementById('sp_g_'+k);
-    if (el) state.global[k] = parseFloat(el.value)||0;
+    if (el) state.global[k] = parseFloat(cleanInputValue(el.value))||0;
   });
   
   // Collect per-scenario, per-model params
@@ -2639,7 +2639,7 @@ function recalculate() {
         allFields.forEach(k => {
           const el = document.getElementById('sp_'+s+'_'+mi+'_'+k);
           if (el) {
-            let v = parseFloat(el.value)||0;
+            let v = parseFloat(cleanInputValue(el.value))||0;
             if (pctFields.includes(k)) v = v/100;
             p[k] = v;
           }
@@ -2672,6 +2672,7 @@ function syncStateToInputs() {
   if (document.getElementById('dilutionRatio') && state.basic.dilutionRatio) {
     document.getElementById('dilutionRatio').value = state.basic.dilutionRatio;
   }
+  fmtAllNumberInputs();
 }
 
 function applyStateToUI() {
@@ -3091,6 +3092,69 @@ function fmt(n) {
   }
   return n.toLocaleString('zh-CN', {maximumFractionDigits: 1});
 }
+
+// ===================== 千分位输入框 =====================
+// 说明：原生 <input type="number"> 无法显示千分位逗号，这里将数字输入框
+// 统一升级为 text + inputmode="decimal"，配合事件委托实现：
+// 聚焦时去逗号（便于编辑）→ 失焦/渲染后加回逗号（千分位显示）。
+// change 捕获阶段先清洗，保证各处 parseFloat(this.value) 读到干净值。
+
+function isDecimalInput(el) {
+  return !!(el && el.tagName === 'INPUT' && (el.getAttribute('type') === 'number' || el.getAttribute('inputmode') === 'decimal'));
+}
+
+function cleanInputValue(v) {
+  return String(v == null ? '' : v).replace(/,/g, '');
+}
+
+function fmtInputValue(v) {
+  if (v === '' || v === null || v === undefined) return '';
+  const s = cleanInputValue(v);
+  if (s === '') return '';
+  const num = parseFloat(s);
+  if (isNaN(num)) return v; // 非数字保留原样，不强制格式化
+  const dot = s.indexOf('.');
+  let dec = dot >= 0 ? s.length - dot - 1 : 0;
+  if (dec > 4) dec = 4;
+  return num.toLocaleString('zh-CN', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+}
+
+function upgradeNumberInput(el) {
+  if (!el || el.tagName !== 'INPUT' || el.getAttribute('type') !== 'number') return;
+  el.setAttribute('inputmode', 'decimal');
+  el.type = 'text';
+  el.value = fmtInputValue(el.value);
+}
+
+function fmtAllNumberInputs() {
+  document.querySelectorAll('input[type="number"]').forEach(upgradeNumberInput);
+  document.querySelectorAll('input[inputmode="decimal"]').forEach(function(el) {
+    el.value = fmtInputValue(el.value);
+  });
+}
+
+// 聚焦：去掉逗号，显示纯数字便于编辑
+document.addEventListener('focusin', function(e) {
+  var t = e.target;
+  if (isDecimalInput(t)) t.value = cleanInputValue(t.value);
+});
+// change 捕获阶段：先清洗逗号，再执行输入框自身 onchange（parseFloat 不受影响）
+document.addEventListener('change', function(e) {
+  var t = e.target;
+  if (isDecimalInput(t)) t.value = cleanInputValue(t.value);
+}, true);
+// 失焦：恢复千分位显示
+document.addEventListener('focusout', function(e) {
+  var t = e.target;
+  if (isDecimalInput(t)) t.value = fmtInputValue(t.value);
+});
+
+// 动态渲染兜底：render 后新生成的数字输入框自动升级并格式化
+(function() {
+  fmtAllNumberInputs();
+  var obs = new MutationObserver(function() { fmtAllNumberInputs(); });
+  obs.observe(document.body, {childList: true, subtree: true});
+})();
 
 function showToast(msg) {
   const t = document.getElementById('toast');
