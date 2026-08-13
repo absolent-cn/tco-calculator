@@ -371,7 +371,7 @@ input[type=number]{-moz-appearance:textfield;appearance:none}
         </div>
       </div>
       <div class="form-item form-item-primary">
-        <label>切削液单价 <span style="color:var(--absolent)">*</span></label>
+        <label>冷却液原液单价 <span style="color:var(--absolent)">*</span></label>
         <div class="input-wrap">
           <input type="number" id="oilPrice" value="50000" min="0">
           <span class="unit">元/吨</span>
@@ -399,7 +399,7 @@ input[type=number]{-moz-appearance:textfield;appearance:none}
         </div>
       </div>
       <div class="form-item">
-        <label>稀释液原液浓度</label>
+        <label data-formula="切削油填写100">冷却液浓度</label>
         <div class="input-wrap">
           <input type="number" id="dilutionRatio" value="5" step="0.1" min="0">
           <span class="unit">%</span>
@@ -605,10 +605,9 @@ const PRODUCTS = {
     f1_count:0,f1_price:0,f1_life:0,f1_time:0.2,
     f2_count:0,f2_price:0,f2_life:0,f2_time:0.3,
     f3_count:0,f3_price:0,f3_life:0,f3_time:0.5,
-    f4_count:0,f4_price:0,f4_life:0,f4_time:0.5,
     f5_count:0,f5_price:0,f5_life:0,f5_time:0.5,
     airflow:500, ventMode:'internal',
-    oilRecoveryRate:0.9, outletConcentration:50
+    oilRecoveryRate:0.9, outletConcentration:0.2
   },
   AW5_13: {
     name:'AW5-13',
@@ -617,10 +616,9 @@ const PRODUCTS = {
     f1_count:0,f1_price:0,f1_life:0,f1_time:0.2,
     f2_count:0,f2_price:0,f2_life:0,f2_time:0.3,
     f3_count:0,f3_price:0,f3_life:0,f3_time:0.5,
-    f4_count:0,f4_price:0,f4_life:0,f4_time:0.5,
     f5_count:0,f5_price:0,f5_life:0,f5_time:0.5,
     airflow:500, ventMode:'internal',
-    oilRecoveryRate:0.9, outletConcentration:50
+    oilRecoveryRate:0.9, outletConcentration:0.2
   },
   Aerity_10_10: {
     name:"A'erity Compact 10-10",
@@ -629,10 +627,9 @@ const PRODUCTS = {
     f1_count:0,f1_price:0,f1_life:0,f1_time:0.2,
     f2_count:0,f2_price:0,f2_life:0,f2_time:0.3,
     f3_count:0,f3_price:0,f3_life:0,f3_time:0.5,
-    f4_count:0,f4_price:0,f4_life:0,f4_time:0.5,
     f5_count:0,f5_price:0,f5_life:0,f5_time:0.5,
     airflow:1000, ventMode:'internal',
-    oilRecoveryRate:0.9, outletConcentration:50
+    oilRecoveryRate:0.9, outletConcentration:0.2
   },
   Aerity_10_20: {
     name:"A'erity Compact 10-20",
@@ -641,10 +638,9 @@ const PRODUCTS = {
     f1_count:0,f1_price:0,f1_life:0,f1_time:0.2,
     f2_count:0,f2_price:0,f2_life:0,f2_time:0.3,
     f3_count:0,f3_price:0,f3_life:0,f3_time:0.5,
-    f4_count:0,f4_price:0,f4_life:0,f4_time:0.5,
     f5_count:0,f5_price:0,f5_life:0,f5_time:0.5,
     airflow:1000, ventMode:'internal',
-    oilRecoveryRate:0.9, outletConcentration:50
+    oilRecoveryRate:0.9, outletConcentration:0.2
   },
   Aerity_5_30: {
     name:"A'erity Compact 5-30",
@@ -653,10 +649,9 @@ const PRODUCTS = {
     f1_count:0,f1_price:0,f1_life:0,f1_time:0.2,
     f2_count:0,f2_price:0,f2_life:0,f2_time:0.3,
     f3_count:0,f3_price:0,f3_life:0,f3_time:0.5,
-    f4_count:0,f4_price:0,f4_life:0,f4_time:0.5,
     f5_count:0,f5_price:0,f5_life:0,f5_time:0.5,
     airflow:500, ventMode:'internal',
-    oilRecoveryRate:0.9, outletConcentration:50, dilutionRatio:5
+    oilRecoveryRate:0.9, outletConcentration:0.2, dilutionRatio:5
   }
 };
 
@@ -673,7 +668,6 @@ const DEFAULTS = {
     f1_count:0,f1_price:0,f1_life:0,f1_time:0.2,
     f2_count:0,f2_price:0,f2_life:0,f2_time:0.3,
     f3_count:0,f3_price:0,f3_life:0,f3_time:0.5,
-    f4_count:0,f4_price:0,f4_life:0,f4_time:0.5,
     f5_count:0,f5_price:0,f5_life:0,f5_time:0.5,
     airflow:0, ventMode:'internal',
     oilRecoveryRate:0.9, outletConcentration:0.2,
@@ -687,7 +681,6 @@ const DEFAULTS = {
     f1_count:0,f1_price:0,f1_life:0,f1_time:0.2,
     f2_count:0,f2_price:0,f2_life:0,f2_time:0.3,
     f3_count:0,f3_price:0,f3_life:0,f3_time:0.5,
-    f4_count:0,f4_price:0,f4_life:0,f4_time:0.5,
     f5_count:0,f5_price:0,f5_life:0,f5_time:0.5,
     airflow:0, ventMode:'external',
     oilRecoveryRate:0, outletConcentration:0.2,
@@ -701,7 +694,6 @@ const DEFAULTS = {
     f1_count:0,f1_price:0,f1_life:0,f1_time:0,
     f2_count:0,f2_price:0,f2_life:0,f2_time:0,
     f3_count:0,f3_price:0,f3_life:0,f3_time:0,
-    f4_count:0,f4_price:0,f4_life:0,f4_time:0,
     f5_count:0,f5_price:0,f5_life:0,f5_time:0,
     airflow:0, ventMode:'external',
     oilRecoveryRate:0, outletConcentration:0,
@@ -710,42 +702,11 @@ const DEFAULTS = {
   }
 };
 
-// IE电机效率数据表 — 按额定功率(kW)匹配IE3/IE5效率
-// TODO: 用户后续提供实际数据表，替换此处占位值
-const IE_EFFICIENCY_TABLE = {
-  IE3: [
-    {power:0.37, eff:0.895}, {power:0.55, eff:0.906}, {power:0.75, eff:0.917},
-    {power:1.1,  eff:0.928}, {power:1.5,  eff:0.939}, {power:2.2,  eff:0.950},
-    {power:3.0,  eff:0.953}, {power:4.0,  eff:0.956}, {power:5.5,  eff:0.959},
-    {power:7.5,  eff:0.962}, {power:11,   eff:0.965}, {power:15,   eff:0.967},
-    {power:18.5, eff:0.968}, {power:22,   eff:0.969}, {power:30,   eff:0.970},
-    {power:37,   eff:0.971}, {power:45,   eff:0.972}, {power:55,   eff:0.973},
-    {power:75,   eff:0.974}, {power:90,   eff:0.975}, {power:110,  eff:0.976},
-    {power:132,  eff:0.977}, {power:160,  eff:0.978}, {power:200,  eff:0.979}
-  ],
-  IE5: [
-    {power:0.37, eff:0.920}, {power:0.55, eff:0.930}, {power:0.75, eff:0.940},
-    {power:1.1,  eff:0.950}, {power:1.5,  eff:0.958}, {power:2.2,  eff:0.965},
-    {power:3.0,  eff:0.968}, {power:4.0,  eff:0.971}, {power:5.5,  eff:0.974},
-    {power:7.5,  eff:0.977}, {power:11,   eff:0.980}, {power:15,   eff:0.982},
-    {power:18.5, eff:0.983}, {power:22,   eff:0.984}, {power:30,   eff:0.985},
-    {power:37,   eff:0.986}, {power:45,   eff:0.987}, {power:55,   eff:0.988},
-    {power:75,   eff:0.989}, {power:90,   eff:0.990}, {power:110,  eff:0.991},
-    {power:132,  eff:0.991}, {power:160,  eff:0.992}, {power:200,  eff:0.992}
-  ]
+// IE能效等级 → 电机效率固定映射（不再按功率查表）
+const IE_EFFICIENCY_MAP = {
+  IE5: 0.925,  // 92.5%
+  IE3: 0.879   // 87.9%
 };
-
-// 根据额定功率匹配IE效率（取最接近的功率档位）
-function lookupIEEfficiency(ieLevel, ratedPower) {
-  var table = IE_EFFICIENCY_TABLE[ieLevel];
-  if (!table || !ratedPower) return null;
-  var best = table[0], minDiff = Math.abs(ratedPower - best.power);
-  for (var i = 1; i < table.length; i++) {
-    var diff = Math.abs(ratedPower - table[i].power);
-    if (diff < minDiff) { minDiff = diff; best = table[i]; }
-  }
-  return best.eff;
-}
 
 // 负载系数：设备不会一直在额定功率运行
 const MOTOR_LOAD_FACTOR = 0.8;
@@ -781,10 +742,6 @@ const OPEX_MODULES = [
       {key:'f3_price', label:'三级单价', unit:'元', type:'number', types:['filter']},
       {key:'f3_life', label:'三级寿命', unit:'月', type:'number', types:['filter']},
       {key:'f3_time', label:'三级更换时间', unit:'h', type:'number', types:['filter']},
-      {key:'f4_count', label:'四级数量', unit:'只', type:'number', types:['filter']},
-      {key:'f4_price', label:'四级单价', unit:'元', type:'number', types:['filter']},
-      {key:'f4_life', label:'四级寿命', unit:'月', type:'number', types:['filter']},
-      {key:'f4_time', label:'四级更换时间', unit:'h', type:'number', types:['filter']},
       {key:'f5_count', label:'HEPA数量', unit:'只', type:'number'},
       {key:'f5_price', label:'HEPA单价', unit:'元', type:'number'},
       {key:'f5_life', label:'HEPA寿命', unit:'月', type:'number'},
@@ -816,7 +773,7 @@ const OPEX_MODULES = [
     ]}
   ]},
   {group:'回收收益', modules:[
-    {id:'m9', name:'切削液回收', unit:'元/年', scope:'unit', autoCalc:true, formula:'回收原液重量 × 原液单价（负成本=收益）\n\n回收原液重量 = 出口浓度 × 风量 × 运行时间 × 回收率 ÷ 稀释液原液浓度\n\n稀释液原液浓度在Step1基本工况中统一设置', fields:[
+    {id:'m9', name:'切削液回收', unit:'元/年', scope:'unit', autoCalc:true, formula:'回收原液重量 × 原液单价（负成本=收益）\n\n回收原液重量 = 出口浓度 × 风量 × 运行时间 × 回收率 ÷ 冷却液浓度\n\n冷却液浓度在Step1基本工况中统一设置', fields:[
       {key:'outletConcentration', label:'出口浓度', unit:'mg/m³', type:'number'},
       {key:'oilRecoveryRate', label:'回收率', unit:'%', type:'percent'}
     ]}
@@ -837,13 +794,13 @@ const SCENARIO_COLORS = {
 // Module calculation formulas for hover tooltips
 const MODULE_FORMULAS = {
   capex: 'CAPEX = (采购价 + 安装费) × 台数 + 噪音治理一次性成本\n\n噪音治理（一次性）：\n≤60dB: 0 元\n61-70dB: 2000 + (dB−60) × 300\n71-80dB: 5000 + (dB−70) × 1000\n>80dB: 15000 + (dB−80) × 5000',
-  m2: '电机能耗\n= P_in × 0.8 × H × P_elec × N\n\nP_in = P_rated ÷ η_motor（输入功率）\nη_motor = IE数据表匹配效率（选IE3/IE5时自动填入）\n0.8 = 负载系数（设备非满载运行）\nH = 年运行小时\nP_elec = 工业电价\nN = 型号台数',
-  m3: '滤芯更换\n= Σ [ (12 ÷ 寿命ᵢ) × (数量ᵢ × 单价ᵢ + 更换时间ᵢ × C_labor) ] × N\n\ni = 一级 / 二级 / 三级 / 四级 / HEPA滤芯\nC_labor = 人工时薪\nN = 型号台数',
+  m2: '电机能耗\n= P_in × 0.8 × H × P_elec × N\n\nP_in = P_rated ÷ η_motor（输入功率）\nη_motor = 能效等级固定效率（IE5=92.5%，IE3=87.9%，选IE3/IE5时自动填入）\n0.8 = 负载系数（设备非满载运行）\nH = 年运行小时\nP_elec = 工业电价\nN = 型号台数',
+  m3: '滤芯更换\n= Σ [ (12 ÷ 寿命ᵢ) × (数量ᵢ × 单价ᵢ + 更换时间ᵢ × C_labor) ] × N\n\ni = 一级 / 二级 / 三级 / HEPA滤芯\nC_labor = 人工时薪\nN = 型号台数',
   m4: '空调补偿\n= (显热负荷 + 潜热负荷) ÷ EER × H_ac × P_elec × N\n\n显热负荷 = Q × ΔT × k_air ÷ 1000\n潜热负荷 = Q × Δd × k_latent ÷ 1000\n\n仅外排方案产生此费用\nQ = 设备风量, ΔT = 温差, Δd = 湿度差（全局参数）\nk_air = 空气热容, k_latent = 潜热系数\nEER = 能效比, H_ac = 空调运行小时（全局参数）\nP_elec = 工业电价, N = 型号台数',
   m6: '合规与环保处理\n= 年合规成本（含废气处理）\n\n涵盖：环保检测、合规审计、排放许可、\n未安装场景的末端废气处理等\n\n按方案级计算，不区分型号，不乘以台数',
   m7: '员工缺勤\n= 车间人数 × 病假天数 × 日均工资 × α\n\nα = 缺勤系数\n按方案级计算，不区分型号，不乘以台数',
   m8: '火灾风险\n= L_fire × P_fire × N_total\n\nL_fire = 火灾单次损失\nP_fire = 年发生概率（方案级，不区分型号）\nN_total = 方案总台数\n\n按方案级计算，不按型号重复',
-  m9: '切削液回收（收益项）\n= − 回收原液重量 × 原液单价 × N\n\n回收原液重量(吨) = 出口浓度 × 风量 × 运行时间 × 回收率 × 100 ÷ (稀释液原液浓度 × 10⁹)\n\n出口浓度: mg/m³\n风量: m³/h\n运行时间: h/年\n回收率: %\n稀释液原液浓度: %\n原液单价: 元/吨\nN = 型号台数',
+  m9: '切削液回收（收益项）\n= − 回收原液重量 × 原液单价 × N\n\n回收原液重量(吨) = 出口浓度 × 风量 × 运行时间 × 回收率 × 100 ÷ (冷却液浓度 × 10⁹)\n\n出口浓度: mg/m³\n风量: m³/h\n运行时间: h/年\n回收率: %\n冷却液浓度: %\n原液单价: 元/吨\nN = 型号台数',
   m11: '停机损失\n= (n × T_filter + N_fault × T_repair) × V_prod × N\n\nn = 12 ÷ 一级滤芯寿命\nT_filter = 所有在用滤芯的更换时间之和（数量>0的各级滤芯）\nN_fault = 年故障次数\nT_repair = 单次故障修复时间\nV_prod = 机床每小时产值（元/h）\nN = 型号台数',
   m13: '危废处理\n滤芯式：年废滤芯数 × 废弃滤芯处理单价 × N\n静电式：单次清洗废水量 × 废水处理单价 × 清洗频率 × N\n\n年废滤芯数 = Σ (12 ÷ 寿命ᵢ) × 数量ᵢ（自动计算）\nN = 型号台数',
   m14: '静电式清洗维护\n= 清洗频率 × 单次清洗时长 × 清洗人工数 × C_labor × N\n\nC_labor = 人工时薪\nN = 型号台数\n（仅静电式产生此费用）'
@@ -1313,7 +1270,7 @@ function renderFieldCellByCol(field, col) {
   const s = col.scenario;
   const mi = col.modelIndex;
   const val = p[field.key];
-  const isDisabled = (s === 'notInstalled' && ['motorPower','motorEfficiency','ieLevel','airflow','ventMode','f1_count','f1_price','f1_life','f1_time','f2_count','f2_price','f2_life','f2_time','f3_count','f3_price','f3_life','f3_time','f4_count','f4_price','f4_life','f4_time','f5_count','f5_price','f5_life','f5_time','noiseDb','oilRecoveryRate','outletConcentration','faultCount','faultRepairTime','wasteQty','wastePrice','wasteFilterPrice','wasteWaterVolume','wasteWaterPrice','cleanFreq','cleanDuration','cleanWorkers'].includes(field.key));
+  const isDisabled = (s === 'notInstalled' && ['motorPower','motorEfficiency','ieLevel','airflow','ventMode','f1_count','f1_price','f1_life','f1_time','f2_count','f2_price','f2_life','f2_time','f3_count','f3_price','f3_life','f3_time','f5_count','f5_price','f5_life','f5_time','noiseDb','oilRecoveryRate','outletConcentration','faultCount','faultRepairTime','wasteQty','wastePrice','wasteFilterPrice','wasteWaterVolume','wasteWaterPrice','cleanFreq','cleanDuration','cleanWorkers'].includes(field.key));
   const unitSuffix = field.unit ? '<span class="unit">' + field.unit + '</span>' : '';
 
   if (field.type === 'wasteQty') {
@@ -1520,7 +1477,7 @@ function renderOPEXAccordions() {
 
       if (mod.fields) {
         if (mod.id === 'm3') {
-          var filterLevels = [['f1','一级滤芯'],['f2','二级滤芯'],['f3','三级滤芯'],['f4','四级滤芯'],['f5','HEPA滤芯']];
+          var filterLevels = [['f1','一级滤芯'],['f2','二级滤芯'],['f3','三级滤芯'],['f5','HEPA滤芯']];
           filterLevels.forEach(function(fl) {
             var subId = 'm3-' + fl[0];
             var isOpen = state.subAccordionOpen[subId];
@@ -1629,25 +1586,20 @@ function updateParam(scenario, key, value, modelIndex) {
   } else {
     state.params[scenario][key] = value;
   }
-  // IE3/IE5: 从数据表匹配效率，自动填入电机效率（仅对应型号）
+  // IE3/IE5: 按能效等级固定效率，自动填入电机效率（仅对应型号）
   if (key === 'ieLevel') {
-    var eff = null;
-    if (value) {
-      const m2 = Array.isArray(models) ? models[useIdx] : models;
-      var motorPower = m2 ? m2.motorPower : 0;
-      eff = lookupIEEfficiency(value, motorPower);
-    }
+    var eff = IE_EFFICIENCY_MAP[value] || null;
     if (eff !== null) {
       const m3 = Array.isArray(models) ? models[useIdx] : models;
       if (m3) m3.motorEfficiency = eff;
       else if (state.params[scenario]) state.params[scenario].motorEfficiency = eff;
     }
   }
-  // 电机额定功率变更时，若已选IE等级，重新匹配效率
+  // 电机额定功率变更时，保持所选IE等级的固定效率
   if (key === 'motorPower') {
     const m4 = Array.isArray(models) ? models[useIdx] : models;
     if (m4 && m4.ieLevel) {
-      var eff2 = lookupIEEfficiency(m4.ieLevel, parseFloat(value));
+      var eff2 = IE_EFFICIENCY_MAP[m4.ieLevel];
       if (eff2) m4.motorEfficiency = eff2;
     }
   }
@@ -1690,11 +1642,11 @@ function calcModule(modId, p, basic, g) {
 
   switch(modId) {
     case 'm2': {
-      // IE等级选择时：从数据表匹配效率，反推输入功率，乘0.8负载系数
+      // 能效等级固定效率：IE5=92.5%，IE3=87.9%，反推输入功率，乘0.8负载系数
       var eff = p.motorEfficiency || 0;
-      if (p.ieLevel && p.motorPower) {
-        var tableEff = lookupIEEfficiency(p.ieLevel, p.motorPower);
-        if (tableEff) eff = tableEff;
+      if (p.ieLevel) {
+        var mapEff = IE_EFFICIENCY_MAP[p.ieLevel];
+        if (mapEff) eff = mapEff;
       }
       const Pin = eff > 0 ? p.motorPower / eff : 0;
       return Pin * MOTOR_LOAD_FACTOR * H * Pe * fc;
@@ -1844,7 +1796,7 @@ function calculate() {
   // === 综合校验：收集缺失字段（不拦截计算） ===
   var missingFields = [];
   var missingElements = []; // [{el: domElement, step: 1|2|3}]
-  var levelNames = {1:'一级',2:'二级',3:'三级',4:'四级',5:'HEPA'};
+  var levelNames = {1:'一级',2:'二级',3:'三级',5:'HEPA'};
   var scenarioLabels = {absolent:'Absolent', competitor:'其他品牌', notInstalled:'未安装'};
 
   function findOPEXInput(scenario, fieldKey) {
@@ -1874,8 +1826,8 @@ function calculate() {
   // 1. 检查基本工况
   var basicChecks = [
     ['annualHours','年运行时间'],['elecPrice','工业电价'],
-    ['staffCount','车间人数'],['oilPrice','切削液单价'],['productionValue','机床每小时产值'],
-    ['dilutionRatio','稀释液原液浓度']
+    ['staffCount','车间人数'],['oilPrice','冷却液原液单价'],['productionValue','机床每小时产值'],
+    ['dilutionRatio','冷却液浓度']
   ];
   basicChecks.forEach(function(arr) {
     var k = arr[0], label = arr[1];
@@ -2433,9 +2385,9 @@ function openAdjustPanel() {
   const basicFields = [
     ['annualHours','年运行时间','h'],
     ['elecPrice','电价','元/kWh'],['staffCount','车间人数','人'],
-    ['oilPrice','切削液单价','元/吨'],
+    ['oilPrice','冷却液原液单价','元/吨'],
     ['productionValue','机床每小时产值','元/h'],
-    ['dilutionRatio','稀释液原液浓度','%']
+    ['dilutionRatio','冷却液浓度','%']
   ];
   basicFields.forEach(([key,label,unit]) => {
     html += `<div data-sp-field="${label}"><label style="${fieldStyle}">${label}</label><div style="${inputWrapStyle}"><input type="number" id="sp_${key}" value="${state.basic[key]}" style="${inputStyle}"><span style="${unitStyle}">${unit}</span></div></div>`;
